@@ -237,8 +237,8 @@ export default function AboutSection() {
         </h2>
       </motion.div>
 
-      {/* ── Founder card ── */}
-      <div className="max-w-xl">
+      {/* ── Founder cards ── */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl">
         {FOUNDERS.map((founder, i) => (
           <FounderCard key={founder.name} founder={founder} index={i} />
         ))}

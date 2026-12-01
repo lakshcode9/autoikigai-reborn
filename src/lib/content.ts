@@ -185,9 +185,9 @@ export interface Founder {
 export const FOUNDERS: Founder[] = [
   {
     name: "Laksh Pujary",
-    role: "Founder",
-    tagline: "Your Outbound Partner",
-    bio: "I build and run cold outbound systems for B2B founders. I handle the infrastructure, copywriting, and lead qualification so you can focus on closing deals. I work with every client personally.",
+    role: "Co-Founder & Systems",
+    tagline: "The Builder",
+    bio: "Builds and runs cold outbound systems for B2B founders. Handles infrastructure, copywriting, and lead qualification so you can focus on closing deals.",
     funFact: null,
     image: null,
     imageFallbackBubbles: [
@@ -202,6 +202,21 @@ export const FOUNDERS: Founder[] = [
     socials: [
       { label: "GitHub", url: "https://github.com/lakshcode9" },
       { label: "Instagram", url: "https://instagram.com/lakshbuilds" },
+    ],
+  },
+  {
+    name: "Stefan Skarevski",
+    role: "Co-Founder & Commercial",
+    tagline: "The Closer",
+    bio: "Drives commercial strategy, targeting, and founder partnerships. Ensures outbound converts interest into booked meetings and closed deals.",
+    funFact: "Has never lost an arm wrestle.",
+    image: "/skarevskiofficial_3687604576832686549_73724088050_1_2025-07-29.jpg",
+    stats: [
+      { value: "100%", label: "Turnkey delivery" },
+      { value: "0", label: "Arm wrestles lost" },
+    ],
+    socials: [
+      { label: "Instagram", url: "https://instagram.com/skarevskiofficial" },
     ],
   },
 ];
