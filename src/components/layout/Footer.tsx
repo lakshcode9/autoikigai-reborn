@@ -7,6 +7,7 @@ const FOOTER_LINKS = [
   { label: "How It Works", href: "/#how-it-works" },
   { label: "Pricing", href: "/#pricing" },
   { label: "About", href: "/#about" },
+  { label: "Careers", href: "/careers" },
   { label: "Apply", href: "/book-a-call" },
 ];
 

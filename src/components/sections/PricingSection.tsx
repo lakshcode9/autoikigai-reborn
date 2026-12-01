@@ -12,11 +12,11 @@ export default function PricingSection() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.4 }}
-        className="mb-12"
+        className="mb-12 text-center"
       >
         <p className="section-label">Pricing</p>
         <h2
-          className="text-[24px] md:text-[34px] leading-[1.1] tracking-[-0.03em] font-medium max-w-2xl"
+          className="text-[24px] md:text-[34px] leading-[1.1] tracking-[-0.03em] font-medium max-w-2xl mx-auto"
           style={{ color: "var(--text-primary)" }}
         >
           The Founding Client Pilot
@@ -29,7 +29,7 @@ export default function PricingSection() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
-        className="max-w-xl"
+        className="max-w-xl mx-auto"
         style={{
           border: "1px dashed var(--border-default)",
         }}

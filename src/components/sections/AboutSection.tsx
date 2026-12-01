@@ -226,7 +226,7 @@ export default function AboutSection() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.4 }}
-        className="mb-10"
+        className="mb-10 text-center"
       >
         <p className="section-label">About</p>
         <h2
@@ -238,7 +238,7 @@ export default function AboutSection() {
       </motion.div>
 
       {/* ── Founder cards ── */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto">
         {FOUNDERS.map((founder, i) => (
           <FounderCard key={founder.name} founder={founder} index={i} />
         ))}
@@ -250,7 +250,7 @@ export default function AboutSection() {
         whileInView={{ opacity: 1 }}
         viewport={{ once: true }}
         transition={{ duration: 0.4, delay: 0.3 }}
-        className="mt-10 pt-8 flex flex-col sm:flex-row sm:items-center gap-3"
+        className="mt-10 pt-8 flex flex-col sm:flex-row items-center justify-center gap-3 max-w-3xl mx-auto"
         style={{ borderTop: "1px dashed var(--border-default)" }}
       >
         <p
@@ -259,7 +259,7 @@ export default function AboutSection() {
         >
           Tools I use
         </p>
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-wrap justify-center gap-1.5">
           {ABOUT.builtWith.map((tech) => (
             <span key={tech} className="code-tag">
               {tech}
