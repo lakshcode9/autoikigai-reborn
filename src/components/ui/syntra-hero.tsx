@@ -8,20 +8,23 @@
  */
 
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import type { CSSProperties, MouseEvent, PointerEvent as ReactPointerEvent, ReactNode, SVGProps } from 'react'
+import type { CSSProperties, PointerEvent as ReactPointerEvent, ReactNode, RefObject, SVGProps } from 'react'
 import {
+  AnimatePresence,
   LazyMotion,
   animate,
   domAnimation,
   m,
   useInView,
   useMotionValue,
+  useMotionValueEvent,
   useReducedMotion,
+  useScroll,
   useSpring,
   useTransform
 } from 'framer-motion'
 import type { MotionValue } from 'framer-motion'
-import { ArrowRight, Calendar, Clock, FileText, MousePointer2, Search, Shield, ShieldCheck, Target, Wallet } from 'lucide-react'
+import { ArrowRight, Calendar, ChevronsDown, Clock, FileText, Search, Shield, ShieldCheck, Target, Wallet } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 const BLOCK_CSS = `
@@ -700,7 +703,7 @@ const Plate = ({ index, progress, children }: { index: number; progress: MotionV
   )
 }
 
-const PlateNumber = ({ slab, n, main = false }: { slab: SlabType; n: number; main?: boolean }) => {
+const PlateNumber = ({ slab, n, main = false, lit = false }: { slab: SlabType; n: number; main?: boolean; lit?: boolean }) => {
   const k = slab.half * 0.56
   const [x, y] = project(k, k, CX, slab.top)
   const plane = `matrix(${FACE_MATRIX.top} 0 0) rotate(-45)`
@@ -718,7 +721,7 @@ const PlateNumber = ({ slab, n, main = false }: { slab: SlabType; n: number; mai
       <text {...text} transform={`translate(0 0.9) ${plane}`} fill='#FFFFFF' opacity='0.95'>
         {label}
       </text>
-      <text {...text} transform={plane} fill={main ? '#3F5CD8' : '#C6CAD4'}>
+      <text {...text} transform={plane} fill={lit ? ACCENT : main ? '#3F5CD8' : '#C6CAD4'} style={{ transition: 'fill 300ms ease' }}>
         {label}
       </text>
     </g>
@@ -741,7 +744,7 @@ const AiEmphasis = ({ progress }: { progress: MotionValue<number> }) => {
   )
 }
 
-const ExplodedCore = ({ progress, ...props }: SVGProps<SVGSVGElement> & { progress: MotionValue<number> }) => {
+const ExplodedCore = ({ progress, active = -1, ...props }: SVGProps<SVGSVGElement> & { progress: MotionValue<number>; active?: number }) => {
   const strongGlow = useTransform(progress, v => clamp((v - 0.4) / 0.5) * 0.6)
 
   return (
@@ -751,14 +754,14 @@ const ExplodedCore = ({ progress, ...props }: SVGProps<SVGSVGElement> & { progre
       <Plate index={0} progress={progress}>
         <SlabBody slab={PLATE_SLABS[0]} />
         <SlabTop slab={PLATE_SLABS[0]} groove={10} />
-        <PlateNumber slab={PLATE_SLABS[0]} n={1} />
+        <PlateNumber slab={PLATE_SLABS[0]} n={1} lit={active === 0} />
         <BaseMarks />
       </Plate>
 
       <Plate index={1} progress={progress}>
         <SlabBody slab={PLATE_SLABS[1]} />
         <SlabTop slab={PLATE_SLABS[1]} groove={10} />
-        <PlateNumber slab={PLATE_SLABS[1]} n={2} />
+        <PlateNumber slab={PLATE_SLABS[1]} n={2} lit={active === 1} />
         <PanelLine slab={BASE} side='left' v={0.3} />
         <PanelLine slab={BASE} side='right' v={0.3} />
       </Plate>
@@ -772,7 +775,7 @@ const ExplodedCore = ({ progress, ...props }: SVGProps<SVGSVGElement> & { progre
         <path d={bodyPath(SEAM)} fill='url(#n3-seam)' />
         <SlabBody slab={MID} />
         <SlabTop slab={MID} groove={11} />
-        <PlateNumber slab={MID} n={3} main />
+        <PlateNumber slab={MID} n={3} main lit={active === 2} />
         <MidDetails />
         <AiEmphasis progress={progress} />
       </Plate>
@@ -781,7 +784,7 @@ const ExplodedCore = ({ progress, ...props }: SVGProps<SVGSVGElement> & { progre
         <SlabBody slab={PLATE_SLABS[3]} />
         <SlabTop slab={PLATE_SLABS[3]} />
         <Inlay slab={PLATE_SLABS[3]} />
-        <PlateNumber slab={PLATE_SLABS[3]} n={4} />
+        <PlateNumber slab={PLATE_SLABS[3]} n={4} lit={active === 3} />
       </Plate>
 
       <Plate index={4} progress={progress}>
@@ -1036,8 +1039,7 @@ const StageCards = ({
   onHover: (index: number | null) => void
 }) => (
   <ul
-    aria-label='How Autoikigai works'
-    aria-hidden={!open}
+    aria-hidden
     className='pointer-events-none absolute inset-0 m-0 hidden list-none p-0 text-[clamp(10px,1.7cqw,15px)] md:block'
   >
     {STAGES.map((stage, i) => (
@@ -1152,23 +1154,75 @@ const StageConnectors = ({
   </div>
 )
 
-// On a phone the visual is too narrow for cards beside it, so they sit below it.
-const StageList = ({ reduce }: { reduce: boolean }) => (
-  <m.ul
-    initial={reduce ? false : { opacity: 0, y: 12 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true }}
-    transition={{ duration: 0.9, delay: 0.2, ease: EASE }}
-    aria-label='How Autoikigai works'
-    className='m-0 grid list-none grid-cols-1 gap-2.5 p-0 text-[13px] sm:grid-cols-2 md:hidden'
-  >
-    {STAGES.map((stage, i) => (
-      <li key={stage.title} className='n3-stage-card px-[1.05em] py-[0.95em]'>
-        <StageCardBody index={i} />
-      </li>
-    ))}
-  </m.ul>
+// On a phone the cards can't sit beside the plates, so the active step shows in one card under the stack.
+const MobileStep = ({ active, reduce }: { active: number; reduce: boolean }) => (
+  <div className='relative z-10 mt-1 md:hidden'>
+    <div className='relative min-h-[96px] text-[13.5px]'>
+      <AnimatePresence mode='wait' initial={false}>
+        {active < 0 ? (
+          <m.p
+            key='hint'
+            initial={reduce ? false : { opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8 }}
+            transition={{ duration: 0.3, ease: EASE }}
+            className='text-(color:--color-n3-grey) m-0 flex h-[96px] items-center justify-center gap-1.5 text-[13px]'
+          >
+            <ChevronsDown className='text-(color:--color-n3-accent) size-4' strokeWidth={1.8} aria-hidden />
+            Keep scrolling to open the stack
+          </m.p>
+        ) : (
+          <m.div
+            key={active}
+            initial={reduce ? false : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reduce ? { opacity: 0 } : { opacity: 0, y: -14 }}
+            transition={{ duration: 0.35, ease: EASE }}
+            className='n3-stage-card n3-stage-card-lit px-[1.1em] py-[1em]'
+          >
+            <StageCardBody index={active} />
+          </m.div>
+        )}
+      </AnimatePresence>
+    </div>
+    <div aria-hidden className='mt-4 flex items-center justify-center gap-2'>
+      {STAGES.map((stage, i) => (
+        <span
+          key={stage.title}
+          className={cn(
+            'h-1.5 rounded-full transition-all duration-300',
+            i === active ? 'w-6 bg-[#20368f]' : i < active ? 'w-1.5 bg-[#20368f]/40' : 'w-1.5 bg-[#cfd3dc]'
+          )}
+        />
+      ))}
+    </div>
+  </div>
 )
+
+const DESKTOP_QUERY = '(min-width: 1024px)'
+
+const subscribeToDesktop = (onChange: () => void) => {
+  const mq = window.matchMedia(DESKTOP_QUERY)
+
+  mq.addEventListener('change', onChange)
+
+  return () => mq.removeEventListener('change', onChange)
+}
+
+const isDesktopNow = () => window.matchMedia(DESKTOP_QUERY).matches
+const isDesktopOnServer = () => false
+
+/**
+ * Scroll through the pinned section: the first third opens the stack, the rest walks through
+ * the five steps one at a time.
+ */
+const OPEN_START = 0.04
+const OPEN_END = 0.32
+const STEPS_START = 0.36
+const STEPS_END = 0.94
+
+const stepOf = (p: number) =>
+  p < STEPS_START ? -1 : Math.min(STAGES.length - 1, Math.floor(((p - STEPS_START) / (STEPS_END - STEPS_START)) * STAGES.length))
 
 // ───── Core visual ─────
 const subscribeToVisibility = (onChange: () => void) => {
@@ -1199,11 +1253,14 @@ const Tilted = ({ rotateX, rotateY, children }: { rotateX: MotionValue<number>; 
   </div>
 )
 
-const CoreVisual = () => {
+const CoreVisual = ({ desktopTrack }: { desktopTrack: RefObject<HTMLDivElement | null> }) => {
   const [open, setOpen] = useState(false)
+  const [active, setActive] = useState(-1)
   const [hovered, setHovered] = useState<number | null>(null)
-  const pointerType = useRef('mouse')
   const visualRef = useRef<HTMLDivElement>(null)
+  const mobileTrack = useRef<HTMLDivElement>(null)
+  const isDesktop = useSyncExternalStore(subscribeToDesktop, isDesktopNow, isDesktopOnServer)
+  const isDesktopRef = useRef(isDesktop)
   const reduce = useReducedMotion() ?? false
   const onScreen = useInView(visualRef, { initial: true, margin: '40px' })
   const pageVisible = useSyncExternalStore(subscribeToVisibility, isPageVisible, isPageVisibleOnServer)
@@ -1214,8 +1271,23 @@ const CoreVisual = () => {
   const y = useSpring(py, { stiffness: 55, damping: 18, mass: 0.9 })
   const rotateY = useTransform(x, v => v * MOTION.tiltDegrees)
 
-  const target = useMotionValue(0)
-  const progress = useSpring(target, reduce ? { duration: 0.01 } : EXPLODE.spring)
+  // Desktop pins the whole section (copy + stack); phones and tablets pin just the stack.
+  const { scrollYProgress: desktopScroll } = useScroll({ target: desktopTrack, offset: ['start start', 'end end'] })
+  const { scrollYProgress: mobileScroll } = useScroll({ target: mobileTrack, offset: ['start start', 'end end'] })
+  const scroll = useTransform([desktopScroll, mobileScroll], ([d, mob]: number[]) => (isDesktopRef.current ? d : mob))
+
+  const target = useTransform(scroll, p => clamp((p - OPEN_START) / (OPEN_END - OPEN_START)))
+  const sprung = useSpring(target, EXPLODE.spring)
+  const progress = reduce ? target : sprung
+
+  useEffect(() => {
+    isDesktopRef.current = isDesktop
+  }, [isDesktop])
+
+  useMotionValueEvent(scroll, 'change', p => {
+    setActive(stepOf(p))
+    setOpen(p > OPEN_START + (OPEN_END - OPEN_START) * 0.6)
+  })
 
   const rotateX = useTransform([y, progress], ([v, p]: number[]) => v * -MOTION.tiltDegrees + p * 4)
   const restOpacity = useTransform(progress, [0, 0.04], [1, 0])
@@ -1225,10 +1297,7 @@ const CoreVisual = () => {
   const hintOpacity = useTransform(progress, [0, 0.25], [1, 0])
 
   const beadsPaused = open || !onScreen || !pageVisible
-
-  useEffect(() => {
-    target.set(open ? 1 : 0)
-  }, [open, target])
+  const lit = hovered ?? active
 
   const handlePointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
     if (reduce || e.pointerType !== 'mouse') return
@@ -1242,21 +1311,17 @@ const CoreVisual = () => {
   const handlePointerLeave = () => {
     px.set(0)
     py.set(0)
-    setOpen(false)
-  }
-
-  const handleCardHover = (index: number | null) => {
-    setHovered(index)
-    if (index !== null && !reduce) setOpen(true)
   }
 
   return (
     <LazyMotion features={domAnimation}>
+      <div ref={mobileTrack} className='relative h-[260vh] lg:h-auto'>
+      <div className='sticky top-[57px] flex h-[calc(100dvh-57px)] flex-col justify-center lg:static lg:block lg:h-auto'>
       <div
         ref={visualRef}
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
-        className='@container relative -my-[6%] -ml-[12.5%] aspect-square w-[125%] max-w-none md:mx-auto md:my-0 md:w-full md:max-w-[840px] lg:mx-0 lg:w-[104%] lg:max-w-none'
+        className='@container relative -mx-[27%] -my-[24%] aspect-square w-[154%] max-w-none sm:mx-auto sm:-my-[3%] sm:w-[min(100%,calc(100dvh-260px))] md:my-0 md:w-[min(100%,calc(100dvh-110px))] lg:w-[min(104%,calc(100dvh-110px))]'
       >
         <div className='absolute inset-0'>
           <div aria-hidden className='n3-halo pointer-events-none absolute inset-[6%]' />
@@ -1284,9 +1349,9 @@ const CoreVisual = () => {
               <CoreObject className='absolute inset-0 size-full overflow-visible' />
             </m.div>
             <m.div style={{ opacity: explodedOpacity }} className='absolute inset-0'>
-              <ExplodedCore progress={progress} className='absolute inset-0 size-full overflow-visible' />
+              <ExplodedCore progress={progress} active={lit} className='absolute inset-0 size-full overflow-visible' />
             </m.div>
-            <StageConnectors progress={progress} active={open && !reduce} hovered={hovered} />
+            <StageConnectors progress={progress} active={open && !reduce} hovered={lit < 0 ? null : lit} />
           </Tilted>
 
           <ParallaxLayer x={x} y={y} reach={MOTION.ringParallax}>
@@ -1296,38 +1361,22 @@ const CoreVisual = () => {
           </ParallaxLayer>
 
           <Tilted rotateX={rotateX} rotateY={rotateY}>
-            <StageCards progress={progress} open={open} hovered={hovered} onHover={handleCardHover} />
+            <StageCards progress={progress} open={open} hovered={lit < 0 ? null : lit} onHover={setHovered} />
           </Tilted>
         </div>
 
         <m.p
           aria-hidden
           style={{ opacity: hintOpacity }}
-          className='text-(color:--color-n3-grey) pointer-events-none absolute top-[84%] left-1/2 m-0 flex -translate-x-1/2 items-center gap-1.5 text-[12.5px] whitespace-nowrap'
+          className='text-(color:--color-n3-grey) pointer-events-none absolute top-[84%] left-1/2 m-0 hidden -translate-x-1/2 items-center gap-1.5 text-[12.5px] whitespace-nowrap md:flex'
         >
-          <MousePointer2 className='text-(color:--color-n3-accent) size-3.5' strokeWidth={1.8} />
-          <span className='[@media(hover:none)]:hidden'>Hover to see the 5 steps</span>
-          <span className='hidden [@media(hover:none)]:inline'>Tap to see the 5 steps</span>
+          <ChevronsDown className='text-(color:--color-n3-accent) size-3.5' strokeWidth={1.8} />
+          Scroll to see the 5 steps
         </m.p>
-
-        <button
-          type='button'
-          aria-expanded={open}
-          aria-label='Show the five steps inside the pipeline'
-          onPointerDown={(e: ReactPointerEvent<HTMLButtonElement>) => {
-            pointerType.current = e.pointerType
-          }}
-          onPointerEnter={(e: ReactPointerEvent<HTMLButtonElement>) => {
-            if (e.pointerType === 'mouse' && !reduce) setOpen(true)
-          }}
-          onClick={(e: MouseEvent<HTMLButtonElement>) => {
-            if (e.detail === 0 || pointerType.current !== 'mouse') setOpen(v => !v)
-          }}
-          onBlur={() => setOpen(false)}
-          className='focus-visible:outline-(color:--color-n3-accent) absolute top-[30%] left-[22%] h-[44%] w-[56%] cursor-default rounded-[3rem] focus-visible:outline-2 focus-visible:outline-offset-4'
-        />
       </div>
-      <StageList reduce={reduce} />
+      <MobileStep active={active} reduce={reduce} />
+      </div>
+      </div>
     </LazyMotion>
   )
 }
@@ -1344,7 +1393,7 @@ const FlipLabel = ({ children, className }: { children: ReactNode; className?: s
 
 const FACTS = [
   { value: '14 days', label: 'To first send', icon: Clock },
-  { value: 'Pay per meeting', label: 'No retainer', icon: Wallet },
+  { value: 'No retainer', label: 'Pay per meeting', icon: Wallet },
   { value: 'Main domain', label: 'Never touched', icon: ShieldCheck }
 ] as const
 
@@ -1371,6 +1420,7 @@ const SectionCopy = () => (
     <div className='mt-9 flex flex-wrap items-center gap-3'>
       <a
         href='/book-a-call'
+        style={{ color: '#fff' }}
         className='n3-flip bg-(color:--color-n3-accent) focus-visible:outline-(color:--color-n3-ink) inline-flex h-13 items-center rounded-full px-7 text-[15px] font-medium text-white focus-visible:outline-2 focus-visible:outline-offset-2'
       >
         <FlipLabel className='gap-2.5'>
@@ -1380,7 +1430,7 @@ const SectionCopy = () => (
       </a>
     </div>
 
-    <dl className='mt-12 grid grid-cols-3 sm:flex sm:items-stretch lg:mt-16'>
+    <dl className='mt-12 grid grid-cols-3 sm:flex sm:items-stretch lg:mt-12'>
       {FACTS.map(({ value, label, icon: Icon }, i) => (
         <div
           key={label}
@@ -1493,6 +1543,8 @@ const motionVars = {
 } as CSSProperties
 
 export default function PipelineStackSection() {
+  const track = useRef<HTMLDivElement>(null)
+
   return (
     <>
       <style>{BLOCK_CSS}</style>
@@ -1503,10 +1555,19 @@ export default function PipelineStackSection() {
         className='n3-root n3-bg text-(color:--color-n3-ink) relative isolate overflow-x-clip border-b border-dashed border-(--border-default) antialiased'
       >
         <Floor />
-        <div className='mx-auto grid items-center gap-6 px-4 py-12 sm:px-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12 lg:px-[60px] lg:py-16 xl:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] xl:gap-16'>
-          <SectionCopy />
-          <CoreVisual />
+        <div ref={track} className='relative lg:h-[280vh]'>
+          <div className='mx-auto grid items-center gap-6 px-4 pt-12 pb-6 sm:px-10 lg:sticky lg:top-[57px] lg:h-[calc(100dvh-57px)] lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12 lg:px-[60px] lg:py-0 xl:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] xl:gap-16'>
+            <SectionCopy />
+            <CoreVisual desktopTrack={track} />
+          </div>
         </div>
+        <ol className='sr-only'>
+          {STAGES.map(stage => (
+            <li key={stage.title}>
+              {stage.title}: {stage.items.join(', ')}
+            </li>
+          ))}
+        </ol>
       </section>
     </>
   )
