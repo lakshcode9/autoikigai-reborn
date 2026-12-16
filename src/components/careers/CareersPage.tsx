@@ -22,7 +22,7 @@ import {
 
 /** Standalone intern portal. Override per environment with NEXT_PUBLIC_PORTAL_URL. */
 const PORTAL_URL = process.env.NEXT_PUBLIC_PORTAL_URL || "https://portal.autoikigai.space";
-const APPLY_EMAIL = "info@autoikigai.space";
+const APPLY_EMAIL = "team@autoikigai.space";
 
 const MONO = "var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace";
 

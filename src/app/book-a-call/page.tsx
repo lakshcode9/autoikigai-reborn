@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CalEmbed } from "@/components/ui/CalEmbed";
+import { BookingWidget } from "@/components/ui/BookingWidget";
 
 const siteUrl = "https://autoikigai.space";
 
@@ -66,7 +66,7 @@ export default function BookACallPage() {
         </p>
       </div>
 
-      <CalEmbed />
+      <BookingWidget />
     </section>
   );
 }
