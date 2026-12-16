@@ -1,4 +1,5 @@
-import { IBM_Plex_Sans, Newsreader } from "next/font/google";
+// Self-hosted: next/font/google broke Vercel builds when Google served query-string font URLs (Next 16.1 Turbopack bug)
+import localFont from "next/font/local";
 import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
@@ -7,17 +8,19 @@ import { AnnouncementBanner } from "@/components/layout/AnnouncementBanner";
 import { LenisProvider } from "@/components/layout/LenisProvider";
 import type { Metadata } from "next";
 
-const ibmPlex = IBM_Plex_Sans({
+const ibmPlex = localFont({
+  src: "./fonts/plex-sans.woff2",
   variable: "--font-ibm-plex",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: "400 700",
   display: "swap",
 });
 
-const newsreader = Newsreader({
+const newsreader = localFont({
+  src: [
+    { path: "./fonts/newsreader.woff2", weight: "400 600", style: "normal" },
+    { path: "./fonts/newsreader-italic.woff2", weight: "400 600", style: "italic" },
+  ],
   variable: "--font-serif",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
   display: "swap",
 });
 
