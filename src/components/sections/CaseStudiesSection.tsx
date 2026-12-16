@@ -20,7 +20,7 @@ export default function CaseStudiesSection() {
           className="text-[30px] md:text-[44px] leading-[1.08] tracking-[-0.02em]"
           style={{ color: "var(--text-primary)" }}
         >
-          Systems we&apos;ve shipped
+          What we&apos;ve done
         </h2>
         <p className="mt-3 text-sm" style={{ color: "var(--text-muted)" }}>
           Real engagements. Client names withheld.
