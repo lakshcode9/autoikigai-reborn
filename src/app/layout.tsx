@@ -25,7 +25,7 @@ const siteUrl = "https://autoikigai.space";
 const siteName = "Autoikigai";
 const siteTitle = "Autoikigai - Done-for-you B2B lead generation";
 const siteDescription =
-  "Qualified sales meetings on your calendar without hiring SDRs. Done-for-you cold email and LinkedIn outbound. Pay per meeting.";
+  "Qualified sales meetings on your calendar without hiring SDRs. Done-for-you cold email and LinkedIn outbound for B2B firms.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -45,14 +45,14 @@ export const metadata: Metadata = {
     "B2B SaaS leads",
     "done for you outbound",
     "cold email infrastructure",
-    "pay per meeting",
+    "outbound agency",
     "qualified meetings",
   ],
   authors: [{ name: "Autoikigai", url: siteUrl }],
   creator: "Autoikigai",
   publisher: "Autoikigai",
   icons: {
-    icon: "/favicon.ico",
+    icon: "/logo.svg",
   },
   alternates: {
     canonical: siteUrl,
@@ -103,7 +103,7 @@ const organizationSchema = {
   "@type": "Organization",
   name: "Autoikigai",
   url: siteUrl,
-  logo: `${siteUrl}/favicon.ico`,
+  logo: `${siteUrl}/logo.svg`,
   description: "Done-for-you B2B lead generation agency. We book qualified sales meetings on your calendar through cold email and LinkedIn outbound.",
   foundingDate: "2026",
   sameAs: [

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import { LogoMark } from "@/components/layout/LogoMark";
 import { motion, AnimatePresence } from "framer-motion";
 import { BOOKING_URL } from "@/lib/content";
 
@@ -28,13 +28,7 @@ export function Navbar() {
       <div className="flex items-center justify-between px-6 md:px-10 h-14">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2">
-          <Image
-            src="/autoikigai-logo.png"
-            alt="Autoikigai"
-            width={24}
-            height={24}
-            className="rounded-full"
-          />
+          <LogoMark size={26} />
           <span className="text-lg font-medium tracking-tight" style={{ color: "var(--text-primary)", fontFamily: "var(--font-serif), Georgia, serif" }}>
             Autoikigai
           </span>

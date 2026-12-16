@@ -29,7 +29,7 @@ export default function CTASection() {
           className="text-[1.125rem] md:text-[1.25rem] leading-[1.5] tracking-[-0.02em] mb-8"
           style={{ color: "var(--text-muted)" }}
         >
-          Join the founding client pilot. Pay per meeting. No meetings, no bill.
+          Tell us about your offer. If we can't fill your calendar, we'll say so on the first call.
         </p>
 
         {/* CTA */}
@@ -39,7 +39,7 @@ export default function CTASection() {
             className="btn-primary inline-flex items-center gap-2"
             style={{ padding: "14px 28px", fontSize: "0.875rem" }}
           >
-            Apply for the pilot
+            Apply to work with us
             <ArrowRight className="w-4 h-4" />
           </a>
           <p

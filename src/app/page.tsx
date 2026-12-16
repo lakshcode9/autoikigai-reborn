@@ -1,6 +1,7 @@
 import HeroSection from "@/components/sections/HeroSection";
 import ProblemSection from "@/components/sections/ProblemSection";
 import PipelineStackSection from "@/components/ui/syntra-hero";
+import CaseStudiesSection from "@/components/sections/CaseStudiesSection";
 import WhySection from "@/components/sections/WhySection";
 import PricingSection from "@/components/sections/PricingSection";
 import AboutSection from "@/components/sections/AboutSection";
@@ -14,6 +15,7 @@ export default function Home() {
       <HeroSection />
       <ProblemSection />
       <PipelineStackSection />
+      <CaseStudiesSection leadGenOnly />
       <WhySection />
       <PricingSection />
       <AboutSection />

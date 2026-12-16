@@ -115,8 +115,8 @@ export const WHY_AUTOIKIGAI: WhyPillar[] = [
   },
   {
     icon: "ShieldCheck",
-    title: "Pay for Results",
-    description: "You only pay when qualified meetings hit your calendar. No meetings, no bill.",
+    title: "Measured on Meetings",
+    description: "Every part of the system, from list to reply handling, is judged on one number: qualified meetings on your calendar.",
   },
 ];
 
@@ -162,11 +162,11 @@ export const FAQ_ITEMS: FAQItem[] = [
   },
   {
     question: "What if no meetings come in?",
-    answer: "You only pay for meetings that show up. No meetings, no bill. We're incentivized to make it work.",
+    answer: "We tell you before we start whether your offer and market can work. If results stall, we change the list, offer or copy until they move.",
   },
   {
     question: "Do you lock me into a contract?",
-    answer: "The pilot runs month-to-month. You can stop anytime. We keep clients by getting results, not by locking them in.",
+    answer: "Engagements run month-to-month. You can stop anytime. We keep clients by getting results, not by locking them in.",
   },
 ];
 
@@ -231,4 +231,4 @@ export const PLAYBOOKS_URL = "https://resources.autoikigai.space";
 export const BOOKING_URL = "/book-a-call";
 
 // Risk reversal text - used in Hero and CTA for consistency
-export const GUARANTEE_TEXT = "Pay per meeting. No meetings, no bill.";
+export const GUARANTEE_TEXT = "We take on a limited number of clients at a time.";

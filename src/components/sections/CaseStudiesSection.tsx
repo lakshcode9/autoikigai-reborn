@@ -5,7 +5,8 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { CASE_STUDIES } from "@/lib/case-studies";
 
-export default function CaseStudiesSection() {
+export default function CaseStudiesSection({ leadGenOnly = false }: { leadGenOnly?: boolean }) {
+  const studies = leadGenOnly ? CASE_STUDIES.filter((s) => s.tags.includes("Lead Gen")) : CASE_STUDIES;
   return (
     <section id="case-studies" className="section">
       <motion.div
@@ -28,7 +29,7 @@ export default function CaseStudiesSection() {
       </motion.div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 grid-bordered">
-        {CASE_STUDIES.map((study, i) => (
+        {studies.map((study, i) => (
           <motion.div
             key={study.id}
             initial={{ opacity: 0, y: 16 }}
@@ -58,6 +59,14 @@ export default function CaseStudiesSection() {
           </motion.div>
         ))}
       </div>
+
+      {leadGenOnly && (
+        <div className="mt-8 text-center">
+          <Link href="/work" className="mono-link inline-flex items-center gap-2">
+            See everything we&apos;ve built <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
+      )}
     </section>
   );
 }

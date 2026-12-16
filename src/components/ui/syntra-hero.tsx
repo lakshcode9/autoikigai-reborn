@@ -24,7 +24,7 @@ import {
   useTransform
 } from 'framer-motion'
 import type { MotionValue } from 'framer-motion'
-import { ArrowRight, Calendar, ChevronsDown, Clock, FileText, Search, Shield, ShieldCheck, Target, Wallet } from 'lucide-react'
+import { ArrowRight, Calendar, ChevronsDown, Clock, FileText, Search, Shield, ShieldCheck, Target } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 const BLOCK_CSS = `
@@ -1393,7 +1393,7 @@ const FlipLabel = ({ children, className }: { children: ReactNode; className?: s
 
 const FACTS = [
   { value: '14 days', label: 'To first send', icon: Clock },
-  { value: 'No retainer', label: 'Pay per meeting', icon: Wallet },
+  { value: 'Done for you', label: 'List to booked call', icon: Target },
   { value: 'Main domain', label: 'Never touched', icon: ShieldCheck }
 ] as const
 

@@ -19,7 +19,7 @@ export default function PricingSection() {
           className="text-[24px] md:text-[34px] leading-[1.1] tracking-[-0.03em] font-medium max-w-2xl mx-auto"
           style={{ color: "var(--text-primary)" }}
         >
-          The Founding Client Pilot
+          How We Work Together
         </h2>
       </motion.div>
 
@@ -49,13 +49,13 @@ export default function PricingSection() {
             className="text-[20px] md:text-[24px] font-medium leading-tight mb-2"
             style={{ color: "var(--text-primary)" }}
           >
-            Pay per qualified meeting
+            One team. The whole outbound engine.
           </h3>
           <p
             className="text-[0.875rem]"
             style={{ color: "var(--text-muted)" }}
           >
-            You pay when qualified meetings land on your calendar. No meetings, no bill.
+            Strategy, infrastructure, copy, replies and booking under one engagement.
           </p>
         </div>
 
@@ -128,7 +128,7 @@ export default function PricingSection() {
             href={BOOKING_URL}
             className="btn-primary inline-flex items-center gap-2 w-full justify-center"
           >
-            Apply for the pilot
+            Apply to work with us
             <ArrowRight className="w-4 h-4" />
           </a>
 

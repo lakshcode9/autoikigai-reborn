@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import { LogoMark } from "@/components/layout/LogoMark";
 
 const FOOTER_LINKS = [
   { label: "Home", href: "/" },
@@ -22,13 +22,7 @@ export function Footer() {
         {/* Left */}
         <div className="flex items-center gap-2">
           <Link href="/">
-            <Image
-              src="/autoikigai-logo.png"
-              alt="Autoikigai"
-              width={20}
-              height={20}
-              className="rounded-full"
-            />
+            <LogoMark size={20} />
           </Link>
           <span
             className="text-xs"
