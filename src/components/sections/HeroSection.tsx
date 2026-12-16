@@ -1,14 +1,5 @@
-"use client";
-
-import { motion } from "framer-motion";
 import { BOOKING_URL, KEY_METRICS, GUARANTEE_TEXT } from "@/lib/content";
 import { ArrowRight } from "lucide-react";
-
-const rise = (delay: number) => ({
-  initial: { opacity: 0, y: 20 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.6, delay },
-});
 
 export default function HeroSection() {
   return (
@@ -17,35 +8,33 @@ export default function HeroSection() {
       style={{ background: "var(--bg-primary)" }}
     >
       <div className="relative z-[2] w-full max-w-4xl mx-auto flex flex-col items-center pt-8 md:pt-16">
-        <motion.div {...rise(0)} className="mb-8 inline-flex items-center gap-3">
+        <div style={{ animationDelay: "0s" }} className="hero-rise mb-8 inline-flex items-center gap-3">
           <span className="h-px w-8" style={{ background: "var(--brass)" }} />
           <span className="section-label !mb-0" style={{ color: "var(--brass)" }}>
             Outbound for B2B firms selling $5k+ deals
           </span>
           <span className="h-px w-8" style={{ background: "var(--brass)" }} />
-        </motion.div>
+        </div>
 
-        <motion.h1
-          {...rise(0.1)}
-          className="text-[clamp(2.4rem,6.5vw,4.5rem)] leading-[1.04] tracking-[-0.02em] mb-6"
-          style={{ color: "var(--text-primary)" }}
+        <h1
+          className="hero-rise text-[clamp(2.4rem,6.5vw,4.5rem)] leading-[1.04] tracking-[-0.02em] mb-6"
+          style={{ animationDelay: "0.1s", color: "var(--text-primary)" }}
         >
           We build the outbound system that puts qualified buyers on your calendar.{" "}
           <em className="italic" style={{ color: "var(--accent-color)", fontFamily: "inherit" }}>
             Every week.
           </em>
-        </motion.h1>
+        </h1>
 
-        <motion.p
-          {...rise(0.2)}
-          className="text-base md:text-[1.125rem] max-w-2xl mb-10 leading-[1.7]"
-          style={{ color: "var(--text-muted)" }}
+        <p
+          className="hero-rise text-base md:text-[1.125rem] max-w-2xl mb-10 leading-[1.7]"
+          style={{ animationDelay: "0.2s", color: "var(--text-muted)" }}
         >
           Target list, offer, sending infrastructure, copy and reply handling, run end to end
           across cold email and LinkedIn. You only show up to the calls.
-        </motion.p>
+        </p>
 
-        <motion.div {...rise(0.3)} className="flex flex-col items-center gap-3 mb-14 md:mb-20">
+        <div style={{ animationDelay: "0.3s" }} className="hero-rise flex flex-col items-center gap-3 mb-14 md:mb-20">
           <a href={BOOKING_URL} className="btn-primary inline-flex items-center gap-2">
             Apply to work with us
             <ArrowRight className="w-4 h-4" />
@@ -53,12 +42,11 @@ export default function HeroSection() {
           <p className="text-sm" style={{ color: "var(--text-muted)" }}>
             {GUARANTEE_TEXT}
           </p>
-        </motion.div>
+        </div>
 
-        <motion.div
-          {...rise(0.4)}
-          className="w-full grid grid-cols-1 md:grid-cols-3 border-t border-b"
-          style={{ borderColor: "var(--border-default)" }}
+        <div
+          className="hero-rise w-full grid grid-cols-1 md:grid-cols-3 border-t border-b"
+          style={{ animationDelay: "0.4s", borderColor: "var(--border-default)" }}
         >
           {KEY_METRICS.map((metric, i) => (
             <div
@@ -75,7 +63,7 @@ export default function HeroSection() {
               <span className="section-label !mb-0">{metric.label}</span>
             </div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

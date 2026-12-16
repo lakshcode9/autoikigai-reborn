@@ -150,30 +150,43 @@ const BLOCK_CSS = `
   to { transform: translateY(calc(var(--n3-float, 6) * -1px)); }
 }
 
-.n3-float { animation: n3-float var(--n3-float-seconds, 6.5s) ease-in-out infinite alternate; }
+.n3-float {
+  animation: n3-float var(--n3-float-seconds, 6.5s) ease-in-out infinite alternate;
+  /* Own GPU layer: the blurred stack is rasterised once and slid, not re-blurred every frame */
+  will-change: transform;
+}
 
 @keyframes n3-seam {
   from { opacity: 0.78; }
   to { opacity: 1; }
 }
 
-.n3-seam-pulse { animation: n3-seam 4.8s ease-in-out infinite alternate; }
+/* Pulse removed: animating opacity over blurred glows re-ran the blur every frame */
+.n3-seam-pulse { opacity: 0.9; }
 
 @media (prefers-reduced-motion: reduce) {
   .n3-float,
   .n3-seam-pulse { animation: none; }
 }
 
+/* Idle loops stop while the stack is open, off screen or the tab is hidden */
+.n3-paused .n3-float,
+.n3-paused .n3-seam-pulse { animation-play-state: paused; }
+
+/* Touch devices: SVG blur is the main frame cost on phones, so drop the soft glows */
+@media (pointer: coarse) {
+  .n3-root [filter*='n3-blur'] { display: none; }
+  .n3-root [filter*='n3-crystal-shadow'] { filter: none; }
+}
+
 .n3-stage-card {
   border: 1px solid rgb(23 23 23 / 0.06);
   border-radius: 1.3em;
-  background: rgb(255 255 255 / 0.86);
+  background: rgb(255 255 255 / 0.95);
   box-shadow:
     0 1px 2px rgb(40 48 70 / 0.04),
     0 14px 34px -18px rgb(50 62 100 / 0.3),
     inset 0 1px 0 rgb(255 255 255 / 0.9);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
   transition:
     border-color 300ms ease,
     box-shadow 300ms ease;
@@ -1315,13 +1328,13 @@ const CoreVisual = ({ desktopTrack }: { desktopTrack: RefObject<HTMLDivElement |
 
   return (
     <LazyMotion features={domAnimation}>
-      <div ref={mobileTrack} className='relative h-[260vh] lg:h-auto'>
-      <div className='sticky top-[57px] flex h-[calc(100dvh-57px)] flex-col justify-center lg:static lg:block lg:h-auto'>
+      <div ref={mobileTrack} className='relative h-[230vh] lg:h-auto'>
+      <div className='sticky top-[57px] flex h-[calc(100svh-57px)] flex-col justify-center lg:static lg:block lg:h-auto'>
       <div
         ref={visualRef}
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
-        className='@container relative -mx-[27%] -my-[24%] aspect-square w-[154%] max-w-none sm:mx-auto sm:-my-[3%] sm:w-[min(100%,calc(100dvh-260px))] md:my-0 md:w-[min(100%,calc(100dvh-110px))] lg:w-[min(104%,calc(100dvh-110px))]'
+        className={cn('@container relative -mx-[27%] -my-[24%] aspect-square w-[154%] max-w-none sm:mx-auto sm:-my-[3%] sm:w-[min(100%,calc(100svh-260px))] md:my-0 md:w-[min(100%,calc(100svh-110px))] lg:w-[min(104%,calc(100svh-110px))]', beadsPaused && 'n3-paused')}
       >
         <div className='absolute inset-0'>
           <div aria-hidden className='n3-halo pointer-events-none absolute inset-[6%]' />
@@ -1555,8 +1568,8 @@ export default function PipelineStackSection() {
         className='n3-root n3-bg text-(color:--color-n3-ink) relative isolate overflow-x-clip border-b border-dashed border-(--border-default) antialiased'
       >
         <Floor />
-        <div ref={track} className='relative lg:h-[280vh]'>
-          <div className='mx-auto grid items-center gap-6 px-4 pt-12 pb-6 sm:px-10 lg:sticky lg:top-[57px] lg:h-[calc(100dvh-57px)] lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12 lg:px-[60px] lg:py-0 xl:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] xl:gap-16'>
+        <div ref={track} className='relative lg:h-[240vh]'>
+          <div className='mx-auto grid items-center gap-6 px-4 pt-12 pb-6 sm:px-10 lg:sticky lg:top-[57px] lg:h-[calc(100svh-57px)] lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12 lg:px-[60px] lg:py-0 xl:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] xl:gap-16'>
             <SectionCopy />
             <CoreVisual desktopTrack={track} />
           </div>
