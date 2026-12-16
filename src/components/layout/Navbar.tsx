@@ -35,7 +35,7 @@ export function Navbar() {
             height={24}
             className="rounded-full"
           />
-          <span className="text-sm font-semibold tracking-tight" style={{ color: "var(--text-primary)" }}>
+          <span className="text-lg font-medium tracking-tight" style={{ color: "var(--text-primary)", fontFamily: "var(--font-serif), Georgia, serif" }}>
             Autoikigai
           </span>
         </Link>

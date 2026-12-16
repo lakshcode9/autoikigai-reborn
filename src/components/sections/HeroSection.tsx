@@ -4,113 +4,78 @@ import { motion } from "framer-motion";
 import { BOOKING_URL, KEY_METRICS, GUARANTEE_TEXT } from "@/lib/content";
 import { ArrowRight } from "lucide-react";
 
+const rise = (delay: number) => ({
+  initial: { opacity: 0, y: 20 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.6, delay },
+});
+
 export default function HeroSection() {
   return (
     <section
-      className="section relative overflow-hidden flex flex-col justify-center"
-      style={{
-        background: "var(--bg-primary)",
-      }}
+      className="section relative overflow-hidden flex flex-col items-center text-center"
+      style={{ background: "var(--bg-primary)" }}
     >
-      <div className="relative z-[2] w-full">
-        <div className="max-w-4xl">
-          {/* Top Badge / Pill */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="mb-6 inline-flex"
-          >
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-accent/30 bg-accent/5">
-              <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
-              <span
-                className="text-xs md:text-sm font-medium"
-                style={{ color: "var(--text-muted)" }}
-              >
-                For <span className="text-accent font-semibold">B2B founders selling $5k+ deals</span>
-              </span>
-            </div>
-          </motion.div>
+      <div className="relative z-[2] w-full max-w-4xl mx-auto flex flex-col items-center pt-8 md:pt-16">
+        <motion.div {...rise(0)} className="mb-8 inline-flex items-center gap-3">
+          <span className="h-px w-8" style={{ background: "var(--brass)" }} />
+          <span className="section-label !mb-0" style={{ color: "var(--brass)" }}>
+            Outbound for B2B firms selling $5k+ deals
+          </span>
+          <span className="h-px w-8" style={{ background: "var(--brass)" }} />
+        </motion.div>
 
-          {/* Main Headline */}
-          <motion.h1
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-[clamp(2.25rem,6vw,3.5rem)] md:text-[44px] lg:text-[54px] leading-[1.08] tracking-[-0.04em] font-medium mb-6 max-w-4xl"
-            style={{ color: "var(--text-primary)" }}
-          >
-            Qualified sales meetings on your calendar. Without hiring SDRs.
-          </motion.h1>
+        <motion.h1
+          {...rise(0.1)}
+          className="text-[clamp(2.4rem,6.5vw,4.5rem)] leading-[1.04] tracking-[-0.02em] mb-6"
+          style={{ color: "var(--text-primary)" }}
+        >
+          We build the outbound system that puts qualified buyers on your calendar.{" "}
+          <em className="italic" style={{ color: "var(--accent-color)", fontFamily: "inherit" }}>
+            Every week.
+          </em>
+        </motion.h1>
 
-          {/* Subheadline */}
-          <motion.p
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-base md:text-[1.125rem] max-w-2xl mb-8 leading-[1.7]"
-            style={{ color: "var(--text-muted)" }}
-          >
-            Done-for-you cold email and LinkedIn outbound for B2B SaaS, agencies, consultancies, and IT services firms.
-          </motion.p>
+        <motion.p
+          {...rise(0.2)}
+          className="text-base md:text-[1.125rem] max-w-2xl mb-10 leading-[1.7]"
+          style={{ color: "var(--text-muted)" }}
+        >
+          Target list, offer, sending infrastructure, copy and reply handling, run end to end
+          across cold email and LinkedIn. You only show up to the calls.
+        </motion.p>
 
-          {/* CTAs */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="flex flex-col gap-3 mb-12 md:mb-16"
-          >
-            <div className="flex flex-col sm:flex-row gap-3">
-              <a
-                href={BOOKING_URL}
-                className="btn-primary inline-flex items-center gap-2"
-              >
-                Apply to work with us
-                <ArrowRight className="w-4 h-4" />
-              </a>
-            </div>
-            {/* Guarantee line */}
-            <p
-              className="text-sm"
-              style={{ color: "var(--text-muted)" }}
+        <motion.div {...rise(0.3)} className="flex flex-col items-center gap-3 mb-14 md:mb-20">
+          <a href={BOOKING_URL} className="btn-primary inline-flex items-center gap-2">
+            Apply to work with us
+            <ArrowRight className="w-4 h-4" />
+          </a>
+          <p className="text-sm" style={{ color: "var(--text-muted)" }}>
+            {GUARANTEE_TEXT}
+          </p>
+        </motion.div>
+
+        <motion.div
+          {...rise(0.4)}
+          className="w-full grid grid-cols-1 md:grid-cols-3 border-t border-b"
+          style={{ borderColor: "var(--border-default)" }}
+        >
+          {KEY_METRICS.map((metric, i) => (
+            <div
+              key={i}
+              className="flex flex-col items-center py-6 px-6 md:border-l first:border-l-0"
+              style={{ borderColor: "var(--border-default)" }}
             >
-              {GUARANTEE_TEXT}
-            </p>
-          </motion.div>
-
-          {/* Key Metrics Banner */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="grid grid-cols-1 md:grid-cols-3 grid-bordered"
-          >
-            {KEY_METRICS.map((metric, i) => (
-              <div
-                key={i}
-                className="grid-cell flex flex-col justify-center py-6 px-6"
-                style={{ background: "var(--bg-elevated)" }}
+              <span
+                className="text-4xl md:text-5xl mb-1"
+                style={{ color: "var(--accent-color)", fontFamily: "var(--font-serif), Georgia, serif" }}
               >
-                <span
-                  className="text-2xl md:text-3xl font-bold tracking-tight mb-1"
-                  style={{
-                    color: "var(--accent-color)",
-                    fontFamily: "var(--font-geist-mono), monospace",
-                  }}
-                >
-                  {metric.value}
-                </span>
-                <span
-                  className="text-xs md:text-sm font-medium leading-snug"
-                  style={{ color: "var(--text-secondary)" }}
-                >
-                  {metric.label}
-                </span>
-              </div>
-            ))}
-          </motion.div>
-        </div>
+                {metric.value}
+              </span>
+              <span className="section-label !mb-0">{metric.label}</span>
+            </div>
+          ))}
+        </motion.div>
       </div>
     </section>
   );

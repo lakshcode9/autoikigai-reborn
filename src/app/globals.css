@@ -7,36 +7,37 @@
 
 :root {
   --radius: 0px;
-  --bg-primary: #fff;
-  --bg-elevated: #f5f5f5;
-  --bg-surface: #ebebeb;
-  --text-primary: #323232;
-  --text-secondary: #525252;
-  --text-muted: #5a6a8a;
-  --accent-color: #20368f;
-  --accent-color-hover: #000b4f;
-  --border-default: #ebebeb;
-  --border-subtle: #f5f5f5;
+  --bg-primary: #f7f5f0;
+  --bg-elevated: #efece4;
+  --bg-surface: #e6e1d6;
+  --text-primary: #14171f;
+  --text-secondary: #3d4250;
+  --text-muted: #5c6373;
+  --accent-color: #1b2a5e;
+  --accent-color-hover: #0f1838;
+  --brass: #a8863b;
+  --border-default: #ddd7ca;
+  --border-subtle: #ebe6db;
 
   /* Shadcn compat */
-  --background: #fff;
-  --foreground: #323232;
-  --card: #fff;
-  --card-foreground: #323232;
-  --primary: #323232;
+  --background: #f7f5f0;
+  --foreground: #14171f;
+  --card: #fbfaf6;
+  --card-foreground: #14171f;
+  --primary: #14171f;
   --primary-foreground: #fff;
   --secondary: #ebebeb;
   --secondary-foreground: #323232;
   --muted: #ebebeb;
   --muted-foreground: #5a6a8a;
-  --accent: #20368f;
+  --accent: #1b2a5e;
   --accent-foreground: #fff;
   --border: #ebebeb;
   --input: #ebebeb;
   --ring: #829cd0;
 
   /* Legacy tokens for backward compat with /reactivation, /offer pages */
-  --radium: #20368f;
+  --radium: #1b2a5e;
   --radium-glow: rgba(32, 54, 143, 0.3);
   --depth-1: #fafafa;
   --depth-2: #f5f5f5;
@@ -64,6 +65,12 @@ body {
 ::selection {
   background-color: var(--accent-color);
   color: #fff;
+}
+
+/* Editorial serif headlines signal authority; body stays IBM Plex */
+h1, h2 {
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 500;
 }
 
 a {

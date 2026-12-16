@@ -1,4 +1,4 @@
-import { IBM_Plex_Sans } from "next/font/google";
+import { IBM_Plex_Sans, Newsreader } from "next/font/google";
 import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
@@ -11,6 +11,13 @@ const ibmPlex = IBM_Plex_Sans({
   variable: "--font-ibm-plex",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
+const newsreader = Newsreader({
+  variable: "--font-serif",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
@@ -85,7 +92,7 @@ export const metadata: Metadata = {
     },
   },
   other: {
-    "theme-color": "#20368f",
+    "theme-color": "#1b2a5e",
     "apple-mobile-web-app-title": "Autoikigai",
   },
 };
@@ -138,7 +145,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${ibmPlex.variable} ${GeistMono.variable}`}>
+    <html lang="en" className={`${ibmPlex.variable} ${newsreader.variable} ${GeistMono.variable}`}>
       <head>
         <script
           type="application/ld+json"

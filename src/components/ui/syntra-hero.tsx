@@ -29,11 +29,11 @@ import { cn } from '@/lib/utils'
 
 const BLOCK_CSS = `
 .n3-root {
-  --color-n3-page: #ffffff;
-  --color-n3-ink: #323232;
-  --color-n3-grey: #5a6a8a;
-  --color-n3-line: #ebebeb;
-  --color-n3-accent: #20368f;
+  --color-n3-page: var(--bg-primary);
+  --color-n3-ink: var(--text-primary);
+  --color-n3-grey: var(--text-muted);
+  --color-n3-line: var(--border-default);
+  --color-n3-accent: var(--accent-color);
 }
 
 .n3-h2 {
@@ -1191,7 +1191,7 @@ const MobileStep = ({ active, reduce }: { active: number; reduce: boolean }) => 
           key={stage.title}
           className={cn(
             'h-1.5 rounded-full transition-all duration-300',
-            i === active ? 'w-6 bg-[#20368f]' : i < active ? 'w-1.5 bg-[#20368f]/40' : 'w-1.5 bg-[#cfd3dc]'
+            i === active ? 'w-6 bg-[var(--accent-color)]' : i < active ? 'w-1.5 bg-[var(--accent-color)] opacity-40' : 'w-1.5 bg-[#cfd3dc]'
           )}
         />
       ))}
