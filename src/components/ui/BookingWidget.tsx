@@ -112,7 +112,8 @@ export function BookingWidget() {
 
   return (
     <div className="grid gap-8 md:grid-cols-[1fr_1fr] max-w-4xl">
-      <div>
+      {/* min-w-0: lets the day strip scroll instead of widening the column */}
+      <div className="min-w-0">
         <p className="section-label">1. Pick a time</p>
         <div className="flex gap-2 overflow-x-auto pb-2 mb-4">
           {days.map((k) => {
