@@ -7,8 +7,7 @@ import AboutSection from "@/components/sections/AboutSection";
 import FAQSection from "@/components/sections/FAQSection";
 import CTASection from "@/components/sections/CTASection";
 
-// Hidden sections - keep components, enable when we have real results
-// import CaseStudiesSection from "@/components/sections/CaseStudiesSection";
+import CaseStudiesSection from "@/components/sections/CaseStudiesSection";
 
 export default function Home() {
   return (
@@ -16,6 +15,7 @@ export default function Home() {
       <HeroSection />
       <ProblemSection />
       <PipelineStackSection />
+      <CaseStudiesSection />
       <WhySection />
       <PricingSection />
       <AboutSection />

@@ -242,13 +242,13 @@ export default function OfferPage() {
           className="text-[clamp(1.75rem,5vw,2.5rem)] leading-[1.08] tracking-[-0.04em] font-medium mb-2"
           style={{ color: "var(--text-primary)" }}
         >
-          Real systems. Real revenue.
+          Real systems. Real clients.
         </h2>
         <p
           className="text-[0.8125rem] leading-[1.7] mb-10"
           style={{ color: "var(--text-muted)" }}
         >
-          Verified metrics from our engagements.
+          Recent builds. Client names withheld.
         </p>
 
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-12 items-start">
@@ -298,7 +298,7 @@ export default function OfferPage() {
               border: "1px dashed var(--border-default)",
             }}
           >
-            <span className="step-number text-lg">$20M+ generated</span>
+            <span className="step-number text-lg">3 systems shipped</span>
             <span
               className="block text-[0.6875rem]"
               style={{
@@ -307,7 +307,7 @@ export default function OfferPage() {
                   "var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace",
               }}
             >
-              Total client revenue
+              Hospitality, D2C, retail
             </span>
           </div>
 
@@ -328,7 +328,7 @@ export default function OfferPage() {
               scale={0.9}
               stepPx={32}
               minOpacity={0.8}
-              ariaLabel="Revenue generated for clients"
+              ariaLabel="Systems shipped for clients"
             />
             <div
               className="mt-6 px-4 py-2"
@@ -337,7 +337,7 @@ export default function OfferPage() {
                 border: "1px dashed var(--border-default)",
               }}
             >
-              <span className="step-number text-lg">$20M+ generated</span>
+              <span className="step-number text-lg">3 systems shipped</span>
               <span
                 className="block text-[0.6875rem]"
                 style={{
@@ -346,7 +346,7 @@ export default function OfferPage() {
                     "var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace",
                 }}
               >
-                Total client revenue
+                Hospitality, D2C, retail
               </span>
             </div>
           </div>
