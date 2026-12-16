@@ -29,7 +29,7 @@ export default function CTASection() {
           className="text-[1.125rem] md:text-[1.25rem] leading-[1.5] tracking-[-0.02em] mb-8"
           style={{ color: "var(--text-muted)" }}
         >
-          Tell us about your offer. If we can't fill your calendar, we'll say so on the first call.
+          Tell Laksh and the team about your offer. If we can't fill your calendar, we'll say so on the first call.
         </p>
 
         {/* CTA */}

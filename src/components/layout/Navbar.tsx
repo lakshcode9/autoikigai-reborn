@@ -11,7 +11,6 @@ const NAV_LINKS = [
   { label: "How It Works", href: "/#how-it-works" },
   { label: "Why Us", href: "/#why" },
   { label: "Pricing", href: "/#pricing" },
-  { label: "About", href: "/#about" },
 ];
 
 export function Navbar() {

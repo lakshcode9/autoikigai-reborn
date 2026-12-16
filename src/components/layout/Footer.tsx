@@ -6,7 +6,6 @@ const FOOTER_LINKS = [
   { label: "Problem", href: "/#problem" },
   { label: "How It Works", href: "/#how-it-works" },
   { label: "Pricing", href: "/#pricing" },
-  { label: "About", href: "/#about" },
   { label: "What We've Done", href: "/work" },
   { label: "Careers", href: "/careers" },
   { label: "Apply", href: "/book-a-call" },
@@ -34,7 +33,7 @@ export function Footer() {
             className="text-xs hidden sm:inline"
             style={{ color: "var(--text-muted)", opacity: 0.8 }}
           >
-            &mdash; Done-for-you B2B lead generation
+            &mdash; Laksh Pujary &amp; team
           </span>
         </div>
 
