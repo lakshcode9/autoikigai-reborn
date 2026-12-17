@@ -6,7 +6,7 @@ const siteUrl = "https://autoikigai.space";
 export const metadata: Metadata = {
   title: "Apply to Work With Us",
   description:
-    "Apply for a B2B lead generation pilot with Autoikigai. Qualified sales meetings on your calendar without hiring SDRs.",
+    "Apply to work with Autoikigai. Tell us your ICP and offer, and we will say whether outbound fits. Book a call or email team@autoikigai.space.",
   alternates: {
     canonical: `${siteUrl}/book-a-call`,
   },
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     siteName: "Autoikigai",
     title: "Apply to Work With Us | Autoikigai",
     description:
-      "Apply for a B2B lead generation pilot. Done-for-you cold email and LinkedIn outbound for B2B SaaS, agencies, and consultancies.",
+      "Tell us your ICP and offer. We will say whether outbound fits. Done-for-you outbound GTM for B2B SaaS.",
     images: [
       {
         url: `${siteUrl}/og-book-a-call.png`,
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Apply to Work With Us | Autoikigai",
     description:
-      "Apply for a B2B lead generation pilot. Done-for-you cold email and LinkedIn outbound for B2B SaaS, agencies, and consultancies.",
+      "Tell us your ICP and offer. We will say whether outbound fits. Done-for-you outbound GTM for B2B SaaS.",
     images: [`${siteUrl}/og-book-a-call.png`],
   },
 };

@@ -26,9 +26,9 @@ const newsreader = localFont({
 
 const siteUrl = "https://autoikigai.space";
 const siteName = "Autoikigai";
-const siteTitle = "Autoikigai - Done-for-you B2B lead generation";
+const siteTitle = "Autoikigai | Outbound GTM for B2B SaaS";
 const siteDescription =
-  "Qualified sales meetings on your calendar without hiring SDRs. Done-for-you cold email and LinkedIn outbound for B2B firms.";
+  "We build and run the outbound engine that puts qualified demos on your calendar: accounts, sending infrastructure, email and LinkedIn sequences, reply handling. No SDR hires.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -38,6 +38,8 @@ export const metadata: Metadata = {
   },
   description: siteDescription,
   keywords: [
+    "outbound GTM",
+    "B2B SaaS outbound",
     "B2B lead generation",
     "cold email agency",
     "outbound sales",
@@ -72,7 +74,7 @@ export const metadata: Metadata = {
         url: `${siteUrl}/og-image.png`,
         width: 1200,
         height: 630,
-        alt: "Autoikigai - Done-for-you B2B lead generation",
+        alt: "Autoikigai: qualified demos on your calendar. No SDR hires.",
         type: "image/png",
       },
     ],
@@ -107,7 +109,7 @@ const organizationSchema = {
   name: "Autoikigai",
   url: siteUrl,
   logo: `${siteUrl}/logo.svg`,
-  description: "Done-for-you B2B lead generation agency. We book qualified sales meetings on your calendar through cold email and LinkedIn outbound.",
+  description: "Outbound GTM agency for B2B SaaS and tech teams. We build and run cold email and LinkedIn outbound that books qualified demos.",
   foundingDate: "2026",
   sameAs: [
     "https://www.linkedin.com/company/autoikigai",
@@ -127,15 +129,15 @@ const organizationSchema = {
 const serviceSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
-  name: "B2B Lead Generation",
+  name: "Outbound GTM for B2B SaaS",
   provider: {
     "@type": "Organization",
     name: "Autoikigai",
     url: siteUrl,
   },
   description:
-    "Done-for-you cold email and LinkedIn outbound that books qualified sales meetings on your calendar. For B2B SaaS, agencies, consultancies, and IT services firms.",
-  serviceType: "B2B Lead Generation & Outbound Sales",
+    "Done-for-you outbound for B2B SaaS and tech teams: account selection, sending infrastructure, email and LinkedIn sequences, and reply handling that books qualified demos.",
+  serviceType: "Outbound GTM & B2B Lead Generation",
   areaServed: {
     "@type": "Country",
     name: "United States",

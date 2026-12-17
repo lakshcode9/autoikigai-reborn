@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<style>
+@font-face{font-family:NR;src:url(../../src/app/fonts/newsreader.woff2) format("woff2");font-style:normal}
+@font-face{font-family:NR;src:url(../../src/app/fonts/newsreader-italic.woff2) format("woff2");font-style:italic}
+@font-face{font-family:PX;src:url(../../src/app/fonts/plex-sans.woff2) format("woff2")}
+.l{font:500 16px ui-monospace,Consolas,monospace;letter-spacing:3px;fill:#a8863b}
+.h{font:500 70px NR,Georgia,serif;fill:#14171f;letter-spacing:-1.5px}
+.i{font:italic 500 70px NR,Georgia,serif;fill:#1b2a5e;letter-spacing:-1.5px}
+.s{font:400 25px PX,system-ui,sans-serif;fill:#5c6373}
+.b{font:500 30px NR,Georgia,serif;fill:#14171f}
+.u{font:15px ui-monospace,Consolas,monospace;fill:#5c6373;letter-spacing:1px}
+</style>
+<rect width="1200" height="630" fill="#f7f5f0"/>
+<line x1="80" y1="118" x2="112" y2="118" stroke="#a8863b" stroke-width="1.5"/>
+<line x1="0" y1="520" x2="1200" y2="520" stroke="#ddd7ca"/>
+<g transform="translate(80 548) scale(1.5)"><rect width="32" height="32" fill="#1b2a5e"/><g transform="translate(-2.2 1)"><path fill="#f7f5f0" fill-rule="evenodd" d="M8.5 24 15 6.5h2L23.5 24h-3l-1.6-4.6h-5.8L11.5 24zm5.5-7h4L16 11.2z"/><rect x="20.4" y="17" width="4.6" height="2.4" fill="#f7f5f0"/><rect x="25.6" y="16.8" width="2.8" height="2.8" fill="#a8863b"/></g></g>
+<text x="144" y="584" class="b">Autoikigai</text>
+<text x="126" y="124" class="l">APPLY TO WORK WITH US</text>
+<text x="80" y="232" class="h">Tell us your ICP and offer.</text>
+<text x="80" y="318" class="i">We'll say if outbound fits.</text>
+<text x="80" y="396" class="s">Pick a time for a call, or email team@autoikigai.space.</text>
+<text x="1120" y="582" class="u" text-anchor="end">autoikigai.space/book-a-call</text>
+</svg>
