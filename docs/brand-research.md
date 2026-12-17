@@ -147,7 +147,9 @@ The research gives these constraints. The mark should be **descriptive** of a pi
 unfamiliar. It should be **angular** (hard, durable), **symmetric** (calm, competent, not "exciting"), use
 **complete letterforms** (trust), and be **moderately elaborate** (professional). It should also be **quiet**:
 no gradients, glows or 3D. Colours: navy `#1b2a5e`, brass `#a8863b`, paper `#f7f5f0`.
-Do not replace `public/logo.svg` or `LogoMark.tsx` until Laksh picks a design.
+**Chosen (2026-12-17): prompt 2, square seal with forward crossbar.** It is now live in `public/logo.svg`,
+`src/app/favicon.ico` and `LogoMark.tsx`. Source and preview: `docs/logo-concepts/crossbar/`. Known risks: the low
+crossbar can read as "A-", and the whole mark is asymmetric (Bajaj & Bond 2018: asymmetry reads as exciting, not calm).
 
 **1. Stage-bar monogram**
 > Flat vector logo mark, a bold geometric capital letter A built from three stacked horizontal bars that narrow toward the top like the stages of a sales pipeline, perfectly symmetrical, sharp angular corners, solid navy #1b2a5e on a warm off-white #f7f5f0 background, one thin brass #a8863b baseline under the letter, no gradients, no shadows, no 3D, no text, centered with generous empty space, Swiss modernist corporate identity, crisp edges, readable at 16px favicon size
