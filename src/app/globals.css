@@ -299,3 +299,11 @@ input:focus, textarea:focus, select:focus {
 }
 .hero-rise { animation: hero-rise 0.6s ease-out both; }
 @media (prefers-reduced-motion: reduce) { .hero-rise { animation: none; } }
+
+/* Booking widget step transition: CSS only, no JS animation cost */
+@keyframes booking-step-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.booking-step { animation: booking-step-in 0.25s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .booking-step { animation: none; } }

@@ -48,7 +48,7 @@ export default function BookACallPage() {
         flexDirection: "column",
       }}
     >
-      <div className="max-w-2xl mb-8">
+      <div className="max-w-2xl mx-auto mb-10 text-center">
         <p className="section-label" style={{ marginBottom: "12px" }}>
           Apply
         </p>

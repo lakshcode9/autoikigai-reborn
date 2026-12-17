@@ -32,7 +32,7 @@ export async function POST(req: Request) {
   const company = str(body.company, 150);
   const website = str(body.website, 200);
   const about = str(body.about, 2000);
-  if (!Number.isFinite(start) || !name || !company || !about || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  if (!Number.isFinite(start) || !name || !company || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return NextResponse.json({ error: "Please fill in every required field with a valid email." }, { status: 400 });
   }
 
@@ -45,7 +45,7 @@ export async function POST(req: Request) {
     }
     const lines = [`Name: ${name}`, `Email: ${email}`, `Company: ${company}`];
     if (website) lines.push(`Website: ${website}`);
-    lines.push("", "What they sell and to whom:", about);
+    if (about) lines.push("", "What they sell and to whom:", about);
     const { meetUrl } = await createBooking({ start, name, email, description: lines.join("\n") });
     return NextResponse.json({ ok: true, meetUrl });
   } catch (e) {
