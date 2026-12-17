@@ -25,7 +25,7 @@ export default function ProblemSection() {
           className="text-[24px] md:text-[34px] leading-[1.1] tracking-[-0.03em] font-medium max-w-2xl"
           style={{ color: "var(--text-primary)" }}
         >
-          You close deals. You just need more at-bats.
+          Your team can close. The pipeline just isn&apos;t there.
         </h2>
       </motion.div>
 

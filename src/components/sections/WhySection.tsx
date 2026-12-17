@@ -25,7 +25,7 @@ export default function WhySection() {
           className="text-[24px] md:text-[34px] leading-[1.1] tracking-[-0.03em] font-medium max-w-2xl"
           style={{ color: "var(--text-primary)" }}
         >
-          Outbound without the overhead
+          A GTM engine without the headcount
         </h2>
       </motion.div>
 

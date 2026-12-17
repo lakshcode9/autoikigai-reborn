@@ -49,7 +49,7 @@ export default function PricingSection() {
             className="text-[20px] md:text-[24px] font-medium leading-tight mb-2"
             style={{ color: "var(--text-primary)" }}
           >
-            One team. The whole outbound engine.
+            One team. Your whole outbound GTM motion.
           </h3>
           <p
             className="text-[0.875rem]"

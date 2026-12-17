@@ -24,7 +24,7 @@ export default function CaseStudiesSection({ leadGenOnly = false }: { leadGenOnl
           What we&apos;ve done
         </h2>
         <p className="mt-3 text-sm" style={{ color: "var(--text-muted)" }}>
-          Real engagements. Client names withheld.
+          Lead systems we&apos;ve built and shipped. Client names withheld.
         </p>
       </motion.div>
 

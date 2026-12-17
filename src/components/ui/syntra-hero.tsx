@@ -614,8 +614,8 @@ const ARTBOARD = 1000
 
 // The five plates, bottom to top, are the five steps from first audit to booked meeting.
 const STAGES = [
-  { title: 'Pipeline Audit', items: ['Offer review', 'Buyer analysis', 'Process gaps'], icon: Search, side: 'right' },
-  { title: 'ICP & Offer', items: ['Target list', 'Buyer personas', 'Positioning'], icon: Target, side: 'left' },
+  { title: 'GTM Audit', items: ['Offer review', 'Win data', 'Pipeline leaks'], icon: Search, side: 'right' },
+  { title: 'ICP & Signals', items: ['Account list', 'Buyer personas', 'Signal triggers'], icon: Target, side: 'left' },
   {
     title: 'Infrastructure',
     items: ['Sending domains', 'SPF / DKIM / DMARC', 'Inbox warmup'],

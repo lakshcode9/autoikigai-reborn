@@ -11,8 +11,8 @@ export interface MetricItem {
 
 export const KEY_METRICS: MetricItem[] = [
   { value: "14", label: "Days to first emails" },
-  { value: "0", label: "SDRs to hire" },
-  { value: "0", label: "Tools to learn" },
+  { value: "0", label: "SDR headcount" },
+  { value: "1", label: "Team running your outbound" },
 ];
 
 export interface ProblemCard {
@@ -27,22 +27,22 @@ export const PROBLEM_CARDS: ProblemCard[] = [
   {
     id: "referrals",
     tag: "The Reality",
-    title: "Referrals Have Run Dry",
-    description: "Your network got you here, but it won't double your pipeline. Waiting for inbound leads means lumpy revenue and missed quarters.",
+    title: "Inbound Has Plateaued",
+    description: "Referrals and content got you here. They won't hit next quarter's pipeline target on their own, and lumpy inbound means missed quarters.",
     icon: "Users",
   },
   {
     id: "hiring",
     tag: "The Cost",
-    title: "Hiring an SDR Is a Gamble",
-    description: "$60k+ per year, 3-6 months to ramp, and no guarantee they'll book a single meeting. Most founders can't afford that risk.",
+    title: "SDR Hires Ramp Slowly",
+    description: "$60k+ loaded cost, a 3-6 month ramp, and churn before they hit quota. Your pipeline can't wait that long.",
     icon: "DollarSign",
   },
   {
     id: "diy",
     tag: "The Trap",
-    title: "DIY Cold Email Backfires",
-    description: "You tried it yourself. Your main domain got flagged, replies went to spam, and you burned hours that should've gone to clients.",
+    title: "Spray-and-Pray Burns Your TAM",
+    description: "Generic sequences to scraped lists tank deliverability and burn accounts you can't get back in front of for a year.",
     icon: "AlertTriangle",
   },
 ];
@@ -58,16 +58,16 @@ export interface BuildItem {
 export const HOW_IT_WORKS: BuildItem[] = [
   {
     step: "01",
-    title: "Pipeline Audit",
-    description: "We review your current offer, buyers, and sales process to find what's working and what's missing.",
+    title: "GTM Audit",
+    description: "We review your offer, ICP, win data and current motion to find where pipeline is leaking.",
     deliverables: ["Offer review", "Buyer analysis", "Process gaps"],
     icon: "Search",
   },
   {
     step: "02",
-    title: "ICP & Offer",
-    description: "We build your target list and sharpen your offer until it's hard to ignore.",
-    deliverables: ["Target company list", "Buyer personas", "Offer positioning"],
+    title: "ICP & Signals",
+    description: "We map your ICP, build the account list, and layer buying signals so every sequence has a reason to land now.",
+    deliverables: ["Account list", "Buyer personas", "Signal triggers"],
     icon: "Target",
   },
   {
@@ -80,14 +80,14 @@ export const HOW_IT_WORKS: BuildItem[] = [
   {
     step: "04",
     title: "Messaging",
-    description: "We write the sequences and A/B test them. One email, one idea. No fluff.",
+    description: "Multichannel sequences across email and LinkedIn, written per persona and A/B tested. One email, one idea.",
     deliverables: ["Cold email sequences", "LinkedIn messages", "A/B testing"],
     icon: "FileText",
   },
   {
     step: "05",
     title: "Launch & Booking",
-    description: "Replies handled within hours. Qualified prospects booked onto your calendar.",
+    description: "Replies handled within hours. Qualified prospects booked straight onto your team's calendar.",
     deliverables: ["Reply management", "Lead qualification", "Calendar bookings"],
     icon: "Calendar",
   },
@@ -105,18 +105,18 @@ export interface WhyPillar {
 export const WHY_AUTOIKIGAI: WhyPillar[] = [
   {
     icon: "Wallet",
-    title: "Cheaper Than a Hire",
-    description: "One fee covers everything: strategy, infrastructure, copywriting, and booking. No SDR salary, no tool stack, no data subscriptions.",
+    title: "Cheaper Than an SDR Team",
+    description: "One engagement covers GTM strategy, data, infrastructure, copy and reply handling. No headcount, no tool stack, no data contracts.",
   },
   {
     icon: "Zap",
-    title: "Fast Start",
-    description: "First emails go out in 14 days. No 3-month ramp time. No training. No guesswork.",
+    title: "Live in 14 Days",
+    description: "First sequences ship within 14 days. No ramp, no enablement, no guesswork.",
   },
   {
     icon: "ShieldCheck",
-    title: "Measured on Meetings",
-    description: "Every part of the system, from list to reply handling, is judged on one number: qualified meetings on your calendar.",
+    title: "Measured on Pipeline",
+    description: "Every part of the motion, from list to reply handling, is judged on one number: qualified meetings with your ICP.",
   },
 ];
 
@@ -158,7 +158,7 @@ export const FAQ_ITEMS: FAQItem[] = [
   },
   {
     question: "How fast will I see meetings?",
-    answer: "First emails go out within 14 days of signing. Most clients see their first qualified meetings within 3-4 weeks. Results depend on your offer, ICP, and market.",
+    answer: "First emails go out within 14 days of signing. When meetings land depends on your offer, ICP and sales cycle, and we give you an honest estimate on the first call.",
   },
   {
     question: "What if no meetings come in?",

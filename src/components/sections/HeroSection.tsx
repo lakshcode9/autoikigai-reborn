@@ -11,7 +11,7 @@ export default function HeroSection() {
         <div style={{ animationDelay: "0s" }} className="hero-rise mb-8 inline-flex items-center gap-3">
           <span className="h-px w-8" style={{ background: "var(--brass)" }} />
           <span className="section-label !mb-0" style={{ color: "var(--brass)" }}>
-            Outbound for B2B firms selling $5k+ deals
+            Outbound GTM for B2B SaaS and tech teams
           </span>
           <span className="h-px w-8" style={{ background: "var(--brass)" }} />
         </div>
@@ -20,7 +20,7 @@ export default function HeroSection() {
           className="hero-rise text-[clamp(2.4rem,6.5vw,4.5rem)] leading-[1.04] tracking-[-0.02em] mb-6"
           style={{ animationDelay: "0.1s", color: "var(--text-primary)" }}
         >
-          We build the outbound system that puts qualified buyers on your calendar.{" "}
+          We build the outbound GTM engine that books qualified demos with your ICP.{" "}
           <em className="italic" style={{ color: "var(--accent-color)", fontFamily: "inherit" }}>
             Every week.
           </em>
@@ -30,8 +30,8 @@ export default function HeroSection() {
           className="hero-rise text-base md:text-[1.125rem] max-w-2xl mb-10 leading-[1.7]"
           style={{ animationDelay: "0.2s", color: "var(--text-muted)" }}
         >
-          Target list, offer, sending infrastructure, copy and reply handling, run end to end
-          across cold email and LinkedIn. You only show up to the calls.
+          Signal-based targeting, clean sending infrastructure, multichannel sequences and reply
+          handling across email and LinkedIn. Your team just takes the meetings.
         </p>
 
         <div style={{ animationDelay: "0.3s" }} className="hero-rise flex flex-col items-center gap-3 mb-14 md:mb-20">

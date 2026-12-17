@@ -22,14 +22,14 @@ export default function CTASection() {
           className="text-[28px] md:text-[40px] leading-[1.1] tracking-[-0.03em] font-medium mb-4"
           style={{ color: "var(--text-primary)" }}
         >
-          Stop waiting for leads. Start booking meetings.
+          Stop waiting on inbound. Start building pipeline.
         </h2>
 
         <p
           className="text-[1.125rem] md:text-[1.25rem] leading-[1.5] tracking-[-0.02em] mb-8"
           style={{ color: "var(--text-muted)" }}
         >
-          Tell Laksh and the team about your offer. If we can't fill your calendar, we'll say so on the first call.
+          Tell Laksh and the team about your ICP and offer. If outbound won't work for your market, we'll say so on the first call.
         </p>
 
         {/* CTA */}
