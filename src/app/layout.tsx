@@ -58,6 +58,7 @@ export const metadata: Metadata = {
   publisher: "Autoikigai",
   icons: {
     icon: "/logo.svg",
+    apple: "/apple-icon.png",
   },
   alternates: {
     canonical: siteUrl,
