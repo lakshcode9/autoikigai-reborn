@@ -46,14 +46,14 @@ export default function WhatWeBuildSection() {
               transition={{ duration: 0.45, delay: i * 0.1 }}
               className="relative flex flex-col h-full"
               style={{
-                border: "1px dashed var(--border-default)",
+                border: "1px solid var(--border-default)",
               }}
             >
               {/* Top bar: Step number */}
               <div
                 className="flex items-center justify-between px-5 py-3"
                 style={{
-                  borderBottom: "1px dashed var(--border-default)",
+                  borderBottom: "1px solid var(--border-default)",
                   background: "var(--bg-elevated)",
                 }}
               >
@@ -113,7 +113,7 @@ export default function WhatWeBuildSection() {
               <div
                 className="px-5 py-5 flex flex-col gap-3 flex-1"
                 style={{
-                  borderTop: "1px dashed var(--border-default)",
+                  borderTop: "1px solid var(--border-default)",
                 }}
               >
                 <h3

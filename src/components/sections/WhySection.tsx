@@ -46,7 +46,7 @@ export default function WhySection() {
               <div
                 className="w-12 h-12 flex items-center justify-center mb-6"
                 style={{
-                  border: "1px dashed var(--accent-color)",
+                  border: "1px solid var(--border-default)",
                   background: "var(--bg-elevated)",
                 }}
               >

@@ -31,19 +31,19 @@ export default function PricingSection() {
         transition={{ duration: 0.5 }}
         className="max-w-xl mx-auto"
         style={{
-          border: "1px dashed var(--border-default)",
+          border: "1px solid var(--border-default)",
         }}
       >
         {/* Header */}
         <div
           className="px-6 py-5"
           style={{
-            borderBottom: "1px dashed var(--border-default)",
+            borderBottom: "1px solid var(--border-default)",
             background: "var(--bg-elevated)",
           }}
         >
           <div className="flex items-center gap-2 mb-3">
-            <span className="code-tag">Limited spots</span>
+            <span className="code-tag">Month-to-month</span>
           </div>
           <h3
             className="text-[20px] md:text-[24px] font-medium leading-tight mb-2"

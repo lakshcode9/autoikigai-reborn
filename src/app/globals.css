@@ -102,12 +102,12 @@ a:focus-visible {
   min-height: 100vh;
 }
 
-/* ============ SECTION — Section padding + dashed bottom border ============ */
+/* ============ SECTION — Section padding + hairline bottom border (solid: lower visual complexity, see docs/brand-research.md) ============ */
 .section {
-  border-bottom: 1px dashed var(--border-default);
-  padding: 80px 60px;
+  border-bottom: 1px solid var(--border-default);
+  padding: 112px 60px;
 }
-@media (max-width: 1023px) { .section { padding: 56px 40px; } }
+@media (max-width: 1023px) { .section { padding: 72px 40px; } }
 @media (max-width: 767px) { .section { padding: 40px 24px; } }
 @media (max-width: 479px) { .section { padding: 28px 16px; } }
 
@@ -121,16 +121,16 @@ a:focus-visible {
   font-size: 0.75rem;
 }
 
-/* ============ GRID BORDERED — Crator's dashed-border service cards ============ */
+/* ============ GRID BORDERED — Crator's hairline-border service cards ============ */
 .grid-bordered {
   box-sizing: border-box;
   max-width: 100%;
   display: grid;
-  border: 1px dashed var(--border-default);
+  border: 1px solid var(--border-default);
 }
 
 .grid-cell {
-  border: 1px dashed var(--border-default);
+  border: 1px solid var(--border-default);
   overflow-wrap: break-word;
   min-width: 0;
   padding: 32px;
@@ -224,9 +224,9 @@ a:focus-visible {
   white-space: nowrap;
 }
 
-/* ============ CARD — project cards with dashed border ============ */
+/* ============ CARD — project cards with hairline border ============ */
 .card-project {
-  border: 1px dashed var(--border-default);
+  border: 1px solid var(--border-default);
   overflow: hidden;
   transition: opacity 0.15s;
   cursor: pointer;
@@ -248,7 +248,7 @@ a:focus-visible {
 
 /* ============ FAQ ============ */
 .faq-item {
-  border-bottom: 1px dashed var(--border-default);
+  border-bottom: 1px solid var(--border-default);
 }
 .faq-question {
   cursor: pointer;

@@ -102,7 +102,7 @@ function FounderCard({ founder, index }: { founder: Founder; index: number }) {
       transition={{ duration: 0.5, delay: index * 0.12 }}
       className="flex flex-col h-full"
       style={{
-        border: "1px dashed var(--border-default)",
+        border: "1px solid var(--border-default)",
       }}
     >
       {/* ── Image area ── */}
@@ -111,7 +111,7 @@ function FounderCard({ founder, index }: { founder: Founder; index: number }) {
         style={{
           aspectRatio: "3 / 4",
           background: "var(--bg-elevated)",
-          borderBottom: "1px dashed var(--border-default)",
+          borderBottom: "1px solid var(--border-default)",
         }}
       >
         {founder.image ? (
@@ -195,7 +195,7 @@ function FounderCard({ founder, index }: { founder: Founder; index: number }) {
         {founder.socials && founder.socials.length > 0 && (
           <div
             className="flex gap-3 pt-2"
-            style={{ borderTop: "1px dashed var(--border-default)" }}
+            style={{ borderTop: "1px solid var(--border-default)" }}
           >
             {founder.socials.map((social) => (
               <a
@@ -251,7 +251,7 @@ export default function AboutSection() {
         viewport={{ once: true }}
         transition={{ duration: 0.4, delay: 0.3 }}
         className="mt-10 pt-8 flex flex-col sm:flex-row items-center justify-center gap-3 max-w-3xl mx-auto"
-        style={{ borderTop: "1px dashed var(--border-default)" }}
+        style={{ borderTop: "1px solid var(--border-default)" }}
       >
         <p
           className="section-label"

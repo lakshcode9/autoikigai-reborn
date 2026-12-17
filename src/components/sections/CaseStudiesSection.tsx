@@ -21,10 +21,10 @@ export default function CaseStudiesSection({ leadGenOnly = false }: { leadGenOnl
           className="text-[30px] md:text-[44px] leading-[1.08] tracking-[-0.02em]"
           style={{ color: "var(--text-primary)" }}
         >
-          What we&apos;ve done
+          Work we&apos;ve shipped
         </h2>
         <p className="mt-3 text-sm" style={{ color: "var(--text-muted)" }}>
-          Lead systems we&apos;ve built and shipped. Client names withheld.
+          Earlier lead-generation builds, outside SaaS. Client names withheld.
         </p>
       </motion.div>
 

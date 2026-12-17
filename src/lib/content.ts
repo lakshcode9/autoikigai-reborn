@@ -10,9 +10,10 @@ export interface MetricItem {
 }
 
 export const KEY_METRICS: MetricItem[] = [
-  { value: "14", label: "Days to first emails" },
-  { value: "0", label: "SDR headcount" },
-  { value: "1", label: "Team running your outbound" },
+  // Only facts already stated in the FAQ: no unbacked outcome numbers (see docs/brand-research.md)
+  { value: "14", label: "Days from kickoff to first send" },
+  { value: "0", label: "Emails sent from your main domain" },
+  { value: "Monthly", label: "Rolling terms, no lock-in" },
 ];
 
 export interface ProblemCard {
@@ -35,7 +36,7 @@ export const PROBLEM_CARDS: ProblemCard[] = [
     id: "hiring",
     tag: "The Cost",
     title: "SDR Hires Ramp Slowly",
-    description: "$60k+ loaded cost, a 3-6 month ramp, and churn before they hit quota. Your pipeline can't wait that long.",
+    description: "A new SDR costs a full salary, takes months to ramp, and often leaves before hitting quota. Your pipeline can't wait that long.",
     icon: "DollarSign",
   },
   {
@@ -105,8 +106,8 @@ export interface WhyPillar {
 export const WHY_AUTOIKIGAI: WhyPillar[] = [
   {
     icon: "Wallet",
-    title: "Cheaper Than an SDR Team",
-    description: "One engagement covers GTM strategy, data, infrastructure, copy and reply handling. No headcount, no tool stack, no data contracts.",
+    title: "One Engagement, Not a Team to Hire",
+    description: "Strategy, data, sending infrastructure, copy and reply handling under one contract. No headcount, no tool stack, no data contracts.",
   },
   {
     icon: "Zap",
