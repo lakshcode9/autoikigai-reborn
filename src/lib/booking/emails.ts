@@ -61,7 +61,7 @@ function shell(preheader: string, heading: string, body: string, ctx: Ctx) {
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;">
   <tr><td style="padding:0 0 20px;">
     <table role="presentation" cellpadding="0" cellspacing="0"><tr>
-      <td><img src="${SITE_URL}/autoikigai-logo.png" width="36" height="36" alt="" style="display:block;border:0;"></td>
+      <td width="36" height="36" align="center" valign="middle" style="width:36px;height:36px;background:${NAVY};color:#f7f5f0;font-family:Georgia,serif;font-size:20px;line-height:36px;">A</td>
       <td style="padding-left:12px;font-family:Georgia,serif;font-size:20px;color:${NAVY};">AutoIkigai<span style="color:${BRASS};">.</span></td>
     </tr></table>
   </td></tr>
