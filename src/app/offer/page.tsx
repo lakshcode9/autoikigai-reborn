@@ -1,48 +1,52 @@
 "use client";
 
 import React from "react";
-import {
-  ArrowRight,
-  CheckCircle,
-  Zap,
-  Cpu,
-} from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { motion } from "framer-motion";
-import { CASE_STUDIES } from "@/lib/case-studies";
 import Link from "next/link";
-import { StackedImageHover } from "@/components/ui/hover-deck-fx";
 import { BOOKING_URL } from "@/lib/content";
 
-const SPRINT_STEPS = [
+const MONO =
+  "var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace";
+
+const DIFFS = [
   {
-    step: "01",
-    title: "The Audit",
-    desc: "We look under the hood. We identify the 'Human Glue' processes that are bleeding your time and profit.",
-    icon: <Zap className="w-5 h-5" style={{ color: "var(--accent-color)" }} />,
+    title: "Transparent",
+    desc: "A shared Slack channel and a live view of what is sent, who replied and what we are changing. No black box.",
   },
   {
-    step: "02",
-    title: "The Architecture",
-    desc: "We design a custom autonomous workflow. No cookie-cutter templates. A system built for your specific bottleneck.",
-    icon: <Cpu className="w-5 h-5" style={{ color: "var(--accent-color)" }} />,
+    title: "Fast to start",
+    desc: "Sending domains, mailboxes, verified lists and deliverability monitoring are already built and running for us.",
   },
   {
-    step: "03",
-    title: "The Deployment",
-    desc: "We build it. We test it. We integrate it. You wake up to a system that does the work while you slept.",
-    icon: (
-      <CheckCircle
-        className="w-5 h-5"
-        style={{ color: "var(--accent-color)" }}
-      />
-    ),
+    title: "Human-approved",
+    desc: "AI does the research, drafting and monitoring. A person reviews every message before it goes out.",
   },
+  {
+    title: "Focused",
+    desc: "Outbound only, for B2B SaaS and tech teams. We do one thing well.",
+  },
+];
+
+const INCLUDED = [
+  "A targeted list of accounts and decision makers, researched and verified",
+  "Outbound emails written for your market and reviewed by a person, not templates",
+  "Sending domains, mailboxes and deliverability handled for you",
+  "Replies sorted and handed over, meetings booked on your calendar",
+  "A short weekly report: sent, replies, meetings, and what we changed",
+];
+
+const STEPS = [
+  { n: "01", t: "Free call", d: "20 minutes. We look at your offer and who you sell to, and tell you straight whether outbound will work for you." },
+  { n: "02", t: "Setup", d: "We agree who qualifies as a good meeting, build your target list and write the first emails for your approval." },
+  { n: "03", t: "Launch", d: "Sending starts with a human approving every message. You watch it live in a shared Slack channel." },
+  { n: "04", t: "Meetings", d: "Replies are sorted and handed to you. Qualified meetings land on your calendar." },
 ];
 
 export default function OfferPage() {
   return (
     <main>
-      {/* ─── HERO ─── */}
+      {/* HERO */}
       <section className="section flex flex-col justify-center min-h-[55vh]">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -50,171 +54,205 @@ export default function OfferPage() {
           transition={{ duration: 0.6 }}
           className="max-w-3xl"
         >
-          <p className="section-label mb-4">The 14-Day Autonomy Sprint</p>
-
+          <p className="section-label mb-4">The Offer</p>
           <h1
             className="text-[clamp(2.25rem,7.5vw,3rem)] md:text-[40px] lg:text-[48px] leading-[1.08] tracking-[-0.04em] font-medium mb-6"
             style={{ color: "var(--text-primary)" }}
           >
-            We automate{" "}
-            <span className="text-accent">the robotic.</span>
+            An AI-run outbound team{" "}
+            <span className="text-accent">you can see into.</span>
           </h1>
-
-          <div
-            className="pl-4 mb-6"
-            style={{ borderLeft: "2px solid var(--accent-color)" }}
-          >
-            <p className="section-label" style={{ marginBottom: "4px" }}>
-              Auto &middot; Ikigai // (n) The Self-Actualized Enterprise
-            </p>
-            <p
-              className="text-[0.8125rem] leading-[1.7] max-w-xl"
-              style={{ color: "var(--text-muted)" }}
-            >
-              &ldquo;Ikigai&rdquo; is the reason you wake up in the morning.
-              But you can&apos;t pursue your purpose if you&apos;re drowning in
-              operations. We build autonomous systems that handle the
-              &ldquo;How&rdquo; so you can remember the &ldquo;Why&rdquo;.
-            </p>
-          </div>
-
           <p
-            className="text-[0.8125rem] md:text-[1rem] leading-[1.7] max-w-xl mb-4"
+            className="text-[0.9375rem] md:text-[1.0625rem] leading-[1.7] max-w-xl mb-4"
             style={{ color: "var(--text-secondary)" }}
           >
-            You didn&apos;t start a business to manage spreadsheets. We delete
-            20+ hours of manual work from your week in 14 days.
+            We build and run outbound for B2B SaaS and tech teams. A person
+            approves every message, and you get qualified meetings on your
+            calendar.
           </p>
-
           <p
             className="text-[0.75rem] mb-8"
-            style={{
-              color: "var(--text-muted)",
-              fontFamily:
-                "var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace",
-            }}
+            style={{ color: "var(--text-muted)", fontFamily: MONO }}
           >
-            High availability. Self-healing systems. Zero overhead.
+            For teams of 10 to 200 in the US and UK where the founder or sales
+            head still owns pipeline.
           </p>
-
-          <a
-            href={BOOKING_URL}
-            className="btn-primary"
-          >
-            Claim your audit
+          <a href={BOOKING_URL} className="btn-primary">
+            Book a free call
             <ArrowRight className="w-4 h-4 ml-2" />
           </a>
         </motion.div>
       </section>
 
-      {/* ─── THE PROBLEM ─── */}
+      {/* WHY US */}
       <section className="section" style={{ background: "var(--bg-elevated)" }}>
-        <div className="max-w-2xl">
-          <p className="section-label">The Problem</p>
-          <h2
-            className="text-[clamp(1.75rem,5vw,2.5rem)] leading-[1.08] tracking-[-0.04em] font-medium mb-6"
-            style={{ color: "var(--text-primary)" }}
-          >
-            Growth isn&apos;t the problem.{" "}
-            <span style={{ color: "var(--text-muted)" }}>
-              Operations are.
-            </span>
-          </h2>
-
-          <div
-            className="grid-bordered grid grid-cols-1 md:grid-cols-2"
-          >
-            <div className="grid-cell">
-              <p
-                className="text-[0.8125rem] leading-[1.7]"
-                style={{ color: "var(--text-secondary)" }}
-              >
-                You hit a ceiling. You can&apos;t take on more clients without
-                hiring more people. But hiring means training, management, and
-                overhead.
-              </p>
-            </div>
-            <div className="grid-cell">
-              <p
-                className="text-[0.8125rem] leading-[1.7]"
-                style={{ color: "var(--text-secondary)" }}
-              >
-                Your &ldquo;Human Glue&rdquo; is failing. You are the
-                bottleneck. You spend 80% of your week fighting fires instead of
-                building the business.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ─── THE SOLUTION (SPRINT STEPS) ─── */}
-      <section className="section">
-        <p className="section-label">Autoikigai Methodology</p>
+        <p className="section-label">Why us</p>
         <h2
           className="text-[clamp(1.75rem,5vw,2.5rem)] leading-[1.08] tracking-[-0.04em] font-medium mb-10"
           style={{ color: "var(--text-primary)" }}
         >
-          The solution: Autonomy Sprint
+          What makes this different
         </h2>
-
-        <div
-          className="grid-bordered grid grid-cols-1 md:grid-cols-3"
-        >
-          {SPRINT_STEPS.map((item, i) => (
+        <div className="grid-bordered grid grid-cols-1 md:grid-cols-2">
+          {DIFFS.map((d, i) => (
             <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 20 }}
+              key={d.title}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: i * 0.08 }}
+              transition={{ duration: 0.4, delay: i * 0.06 }}
               viewport={{ once: true }}
-              className="grid-cell flex flex-col justify-between min-h-[200px] md:min-h-[280px]"
+              className="grid-cell"
             >
-              <div>
-                <span className="step-number text-2xl block mb-4">
-                  {item.step}
-                </span>
-                <h3
-                  className="text-lg font-medium mb-3"
-                  style={{ color: "var(--text-primary)" }}
-                >
-                  {item.title}
-                </h3>
-                <p
-                  className="text-[0.8125rem] leading-[1.7]"
-                  style={{ color: "var(--text-secondary)" }}
-                >
-                  {item.desc}
-                </p>
-              </div>
-              <div className="mt-6 pt-4 flex justify-end" style={{ borderTop: "1px dashed var(--border-default)" }}>
-                {item.icon}
-              </div>
+              <h3
+                className="text-lg font-medium mb-2"
+                style={{ color: "var(--text-primary)" }}
+              >
+                {d.title}
+              </h3>
+              <p
+                className="text-[0.8125rem] leading-[1.7]"
+                style={{ color: "var(--text-secondary)" }}
+              >
+                {d.desc}
+              </p>
             </motion.div>
           ))}
         </div>
       </section>
 
-      {/* ─── THE GUARANTEE ─── */}
-      <section
-        className="section"
-        style={{ background: "var(--accent-color)" }}
-      >
+      {/* WHAT YOU GET */}
+      <section className="section">
+        <p className="section-label">What you get</p>
+        <h2
+          className="text-[clamp(1.75rem,5vw,2.5rem)] leading-[1.08] tracking-[-0.04em] font-medium mb-8"
+          style={{ color: "var(--text-primary)" }}
+        >
+          Everything between a target list and a booked meeting
+        </h2>
+        <ul className="max-w-2xl space-y-4">
+          {INCLUDED.map((t) => (
+            <li key={t} className="flex gap-3">
+              <Check
+                className="w-4 h-4 mt-1 shrink-0"
+                style={{ color: "var(--accent-color)" }}
+              />
+              <span
+                className="text-[0.9375rem] leading-[1.6]"
+                style={{ color: "var(--text-secondary)" }}
+              >
+                {t}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* HOW IT WORKS */}
+      <section className="section" style={{ background: "var(--bg-elevated)" }}>
+        <p className="section-label">How it works</p>
+        <div className="grid-bordered grid grid-cols-1 md:grid-cols-4 mt-6">
+          {STEPS.map((s) => (
+            <div key={s.n} className="grid-cell min-h-[180px]">
+              <span className="step-number text-2xl block mb-4">{s.n}</span>
+              <h3
+                className="text-lg font-medium mb-2"
+                style={{ color: "var(--text-primary)" }}
+              >
+                {s.t}
+              </h3>
+              <p
+                className="text-[0.8125rem] leading-[1.7]"
+                style={{ color: "var(--text-secondary)" }}
+              >
+                {s.d}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* PRICING */}
+      <section className="section">
+        <p className="section-label">Pricing</p>
+        <h2
+          className="text-[clamp(1.75rem,5vw,2.5rem)] leading-[1.08] tracking-[-0.04em] font-medium mb-10"
+          style={{ color: "var(--text-primary)" }}
+        >
+          Simple. Month to month.
+        </h2>
+        <div className="grid-bordered grid grid-cols-1 md:grid-cols-2 max-w-4xl">
+          <div className="grid-cell">
+            <p className="section-label" style={{ marginBottom: 8 }}>
+              Founding pilot
+            </p>
+            <p
+              className="text-4xl font-medium tracking-[-0.03em] mb-1"
+              style={{ color: "var(--text-primary)" }}
+            >
+              $1,000
+            </p>
+            <p
+              className="text-[0.75rem] mb-4"
+              style={{ color: "var(--text-muted)", fontFamily: MONO }}
+            >
+              first 30 days
+            </p>
+            <p
+              className="text-[0.8125rem] leading-[1.7]"
+              style={{ color: "var(--text-secondary)" }}
+            >
+              Full setup plus your first month of sending. Limited to 3
+              founding clients, who agree to a short case study or testimonial
+              if results are good.
+            </p>
+          </div>
+          <div className="grid-cell">
+            <p className="section-label" style={{ marginBottom: 8 }}>
+              Monthly
+            </p>
+            <p
+              className="text-4xl font-medium tracking-[-0.03em] mb-1"
+              style={{ color: "var(--text-primary)" }}
+            >
+              $2,000
+            </p>
+            <p
+              className="text-[0.75rem] mb-4"
+              style={{ color: "var(--text-muted)", fontFamily: MONO }}
+            >
+              per month after the pilot
+            </p>
+            <p
+              className="text-[0.8125rem] leading-[1.7]"
+              style={{ color: "var(--text-secondary)" }}
+            >
+              We keep running your outbound. Cancel any time, no long
+              contract.
+            </p>
+          </div>
+        </div>
+        <p
+          className="text-[0.75rem] mt-4 max-w-4xl"
+          style={{ color: "var(--text-muted)", fontFamily: MONO }}
+        >
+          Paid by bank transfer against an invoice.
+        </p>
+      </section>
+
+      {/* GUARANTEE */}
+      <section className="section" style={{ background: "var(--accent-color)" }}>
         <div className="max-w-2xl">
-          <p
-            className="section-label"
-            style={{ color: "rgba(255,255,255,0.6)" }}
-          >
-            Autoikigai Guarantee
+          <p className="section-label" style={{ color: "rgba(255,255,255,0.6)" }}>
+            Guarantee
           </p>
           <h2
             className="text-[clamp(1.75rem,5vw,2.5rem)] leading-[1.08] tracking-[-0.04em] font-medium mb-6"
             style={{ color: "#fff" }}
           >
-            We don&apos;t do &ldquo;hourly.&rdquo; We do results.
+            We work until you get meetings.
           </h2>
           <div
-            className="p-6 md:p-8"
+            className="p-6 md:p-8 mb-4"
             style={{
               border: "1px solid rgba(255,255,255,0.3)",
               background: "rgba(255,255,255,0.1)",
@@ -224,156 +262,49 @@ export default function OfferPage() {
               className="text-[0.9375rem] md:text-[1.125rem] leading-[1.6] font-medium"
               style={{ color: "#fff" }}
             >
-              &ldquo;If we don&apos;t save you at least 20 hours per week or
-              generate a positive ROI in 30 days,{" "}
+              If we have not booked 2 qualified meetings within 45 days of
+              launch,{" "}
               <span style={{ textDecoration: "underline" }}>
-                we work for free until we do.
+                we keep working for free until we do.
               </span>
-              &rdquo;
             </p>
           </div>
-        </div>
-      </section>
-
-      {/* ─── CLIENT RESULTS ─── */}
-      <section id="work" className="section">
-        <p className="section-label">Client Results</p>
-        <h2
-          className="text-[clamp(1.75rem,5vw,2.5rem)] leading-[1.08] tracking-[-0.04em] font-medium mb-2"
-          style={{ color: "var(--text-primary)" }}
-        >
-          Real systems. Real clients.
-        </h2>
-        <p
-          className="text-[0.8125rem] leading-[1.7] mb-10"
-          style={{ color: "var(--text-muted)" }}
-        >
-          Recent builds. Client names withheld.
-        </p>
-
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-12 items-start">
-          {/* Left — Case study list */}
-          <div className="space-y-0">
-            {CASE_STUDIES.map((study, index) => (
-              <Link
-                key={study.id}
-                href={`/work/${study.id}`}
-                className="flex items-center justify-between py-4 group"
-                style={{ borderBottom: "1px dashed var(--border-default)" }}
-              >
-                <div className="flex items-center gap-4">
-                  <span className="step-number">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <span
-                    className="text-base font-medium group-hover:text-[var(--accent-color)] transition-colors"
-                    style={{ color: "var(--text-primary)" }}
-                  >
-                    {study.company}
-                  </span>
-                </div>
-                <ArrowRight
-                  className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity"
-                  style={{ color: "var(--accent-color)" }}
-                />
-              </Link>
-            ))}
-            <p
-              className="pt-4 text-[0.75rem]"
-              style={{
-                color: "var(--text-muted)",
-                fontFamily:
-                  "var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace",
-              }}
-            >
-              Click any project to view full case study
-            </p>
-          </div>
-
-          {/* Mobile — revenue summary badge (shown below list on mobile/tablet) */}
-          <div
-            className="lg:hidden mt-6 px-4 py-2 inline-block"
-            style={{
-              background: "var(--bg-elevated)",
-              border: "1px dashed var(--border-default)",
-            }}
+          <p
+            className="text-[0.8125rem] leading-[1.7]"
+            style={{ color: "rgba(255,255,255,0.75)" }}
           >
-            <span className="step-number text-lg">3 systems shipped</span>
-            <span
-              className="block text-[0.6875rem]"
-              style={{
-                color: "var(--text-muted)",
-                fontFamily:
-                  "var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace",
-              }}
-            >
-              Hospitality, D2C, retail
-            </span>
-          </div>
-
-          {/* Desktop — Money stack */}
-          <div className="hidden lg:flex flex-col items-center justify-center min-h-[400px] relative overflow-hidden">
-            <StackedImageHover
-              images={[
-                "https://upload.wikimedia.org/wikipedia/commons/7/7b/Obverse_of_the_series_2009_%24100_Federal_Reserve_Note.jpg",
-                "https://upload.wikimedia.org/wikipedia/commons/7/7b/Obverse_of_the_series_2009_%24100_Federal_Reserve_Note.jpg",
-                "https://upload.wikimedia.org/wikipedia/commons/7/7b/Obverse_of_the_series_2009_%24100_Federal_Reserve_Note.jpg",
-                "https://upload.wikimedia.org/wikipedia/commons/7/7b/Obverse_of_the_series_2009_%24100_Federal_Reserve_Note.jpg",
-              ]}
-              width={440}
-              height={185}
-              backgroundColor="transparent"
-              rotateDeg={-12}
-              skewDeg={10}
-              scale={0.9}
-              stepPx={32}
-              minOpacity={0.8}
-              ariaLabel="Systems shipped for clients"
-            />
-            <div
-              className="mt-6 px-4 py-2"
-              style={{
-                background: "var(--bg-elevated)",
-                border: "1px dashed var(--border-default)",
-              }}
-            >
-              <span className="step-number text-lg">3 systems shipped</span>
-              <span
-                className="block text-[0.6875rem]"
-                style={{
-                  color: "var(--text-muted)",
-                  fontFamily:
-                    "var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace",
-                }}
-              >
-                Hospitality, D2C, retail
-              </span>
-            </div>
-          </div>
+            &ldquo;Qualified&rdquo; is agreed in writing before launch: the
+            right title, the right company size, a real conversation. The
+            guarantee assumes you approve the target list and answer prospect
+            replies within 48 hours.
+          </p>
         </div>
       </section>
 
-      {/* ─── CTA ─── */}
+      {/* HONEST NOTE + CTA */}
       <section className="section" style={{ borderBottom: "none" }}>
         <div className="max-w-2xl">
           <h2
             className="text-[clamp(1.75rem,5vw,2.5rem)] leading-[1.08] tracking-[-0.04em] font-medium mb-4"
             style={{ color: "var(--text-primary)" }}
           >
-            Stop renting talent.{" "}
-            <span className="text-accent">Start building assets.</span>
+            An honest note
           </h2>
           <p
-            className="text-[0.8125rem] leading-[1.7] mb-8"
-            style={{ color: "var(--text-muted)" }}
+            className="text-[0.9375rem] leading-[1.7] mb-8"
+            style={{ color: "var(--text-secondary)" }}
           >
-            Limited availability for Q3 2026.
+            We are new in B2B SaaS outbound and have no case studies here yet.
+            That is why this is a founding offer: a well-run, transparent
+            process and a guarantee, priced low so our first clients become our
+            proof. Want to see how we think first? Read the{" "}
+            <Link href="/guides" className="underline">
+              free guides
+            </Link>
+            .
           </p>
-          <a
-            href={BOOKING_URL}
-            className="btn-primary"
-          >
-            Book your systems audit
+          <a href={BOOKING_URL} className="btn-primary">
+            Book a free call
             <ArrowRight className="w-4 h-4 ml-2" />
           </a>
         </div>
