@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   description:
     "Free, practical guides on cold email, deliverability and getting outbound ready, written for B2B SaaS and tech founders.",
   alternates: { canonical: `${siteUrl}/guides` },
+  openGraph: { url: `${siteUrl}/guides`, images: [{ url: `${siteUrl}/og-image.png` }] },
 };
 
 export default function GuidesPage() {

@@ -38,11 +38,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.7,
     },
-    {
-      url: `${baseUrl}/reactivation`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
   ];
 }
