@@ -4,10 +4,10 @@ import { ArrowRight } from "lucide-react";
 export default function HeroSection() {
   return (
     <section
-      className="section relative overflow-hidden flex flex-col items-center text-center"
+      className="section relative overflow-hidden flex flex-col items-center text-center md:!pt-16 md:!pb-20"
       style={{ background: "var(--bg-primary)" }}
     >
-      <div className="relative z-[2] w-full max-w-4xl mx-auto flex flex-col items-center pt-8 md:pt-16">
+      <div className="relative z-[2] w-full max-w-4xl mx-auto flex flex-col items-center">
         <div style={{ animationDelay: "0s" }} className="hero-rise mb-8 inline-flex items-center gap-3">
           <span className="h-px w-8" style={{ background: "var(--brass)" }} />
           <span className="section-label !mb-0" style={{ color: "var(--brass)" }}>
@@ -34,7 +34,7 @@ export default function HeroSection() {
           sequences, and answer the replies. Your team takes the calls.
         </p>
 
-        <div style={{ animationDelay: "0.3s" }} className="hero-rise flex flex-col items-center gap-3 mb-14 md:mb-20">
+        <div style={{ animationDelay: "0.3s" }} className="hero-rise flex flex-col items-center gap-3 mb-10 md:mb-14">
           <a href={BOOKING_URL} className="btn-primary inline-flex items-center gap-2">
             Apply to work with us
             <ArrowRight className="w-4 h-4" />
