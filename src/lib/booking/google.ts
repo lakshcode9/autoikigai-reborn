@@ -30,10 +30,11 @@ async function gfetch(path: string, init?: RequestInit) {
     cache: "no-store",
   });
   if (!res.ok) throw new Error(`Google Calendar ${res.status}: ${await res.text()}`);
-  return res.json();
+  return res.status === 204 ? null : res.json();
 }
 
 type GEvent = {
+  id?: string;
   status?: string;
   transparency?: string;
   start?: { date?: string; dateTime?: string };
@@ -43,7 +44,7 @@ type GEvent = {
 };
 
 /** Timed, non-free events across all blocking calendars, plus our bookings counted per host day. */
-export async function busyBetween(from: number, to: number) {
+export async function busyBetween(from: number, to: number, excludeId?: string) {
   const busy: Interval[] = [];
   const bookedPerDay: Record<string, number> = {};
   for (const id of calendarIds()) {
@@ -59,6 +60,7 @@ export async function busyBetween(from: number, to: number) {
       const j = await gfetch(`/calendars/${encodeURIComponent(id)}/events?${q}`);
       for (const e of (j.items ?? []) as GEvent[]) {
         // All-day events (holidays, reminders) and "free" events never block: this is what broke Cal.com.
+        if (e.id && e.id === excludeId) continue;
         if (e.status === "cancelled" || e.transparency === "transparent" || !e.start?.dateTime || !e.end?.dateTime) continue;
         if (e.attendees?.some((a) => a.self && a.responseStatus === "declined")) continue;
         const start = Date.parse(e.start.dateTime);
@@ -74,20 +76,92 @@ export async function busyBetween(from: number, to: number) {
   return { busy, bookedPerDay };
 }
 
-export async function createBooking(o: { start: number; name: string; email: string; description: string }) {
+const cal = () => encodeURIComponent(calendarIds()[0]);
+
+export type Booking = {
+  id: string;
+  start: number;
+  end: number;
+  name: string;
+  email: string;
+  company: string;
+  tz: string;
+  meetUrl?: string;
+  cancelled: boolean;
+  emailIds: string[]; // "kind:resendId"
+};
+
+type FullEvent = GEvent & { hangoutLink?: string };
+
+const toBooking = (ev: FullEvent): Booking | null => {
+  const p = ev.extendedProperties?.private;
+  if (!ev.id || p?.autoikigai !== "1" || !ev.start?.dateTime || !ev.end?.dateTime) return null;
+  let emailIds: string[] = [];
+  try { emailIds = JSON.parse(p.emailIds || "[]"); } catch { /* ignore corrupt value */ }
+  return {
+    id: ev.id,
+    start: Date.parse(ev.start.dateTime),
+    end: Date.parse(ev.end.dateTime),
+    name: p.guestName || "",
+    email: p.guestEmail || "",
+    company: p.company || "",
+    tz: p.tz || "UTC",
+    meetUrl: ev.hangoutLink,
+    cancelled: ev.status === "cancelled",
+    emailIds,
+  };
+};
+
+export async function createBooking(o: {
+  start: number; name: string; email: string; company: string; tz: string; description: string;
+}): Promise<Booking> {
   const end = o.start + BOOKING.durationMin * 60_000;
   const q = "conferenceDataVersion=1&sendUpdates=all";
-  const ev = await gfetch(`/calendars/${encodeURIComponent(calendarIds()[0])}/events?${q}`, {
+  const ev = await gfetch(`/calendars/${cal()}/events?${q}`, {
     method: "POST",
     body: JSON.stringify({
-      summary: `${BOOKING.eventTitle}: ${o.name}`,
+      summary: `${BOOKING.eventTitle}: ${o.name} (${o.company})`,
       description: o.description,
       start: { dateTime: new Date(o.start).toISOString() },
       end: { dateTime: new Date(end).toISOString() },
       attendees: [{ email: o.email, displayName: o.name }],
       conferenceData: { createRequest: { requestId: crypto.randomUUID(), conferenceSolutionKey: { type: "hangoutsMeet" } } },
-      extendedProperties: { private: { autoikigai: "1" } },
+      extendedProperties: {
+        private: { autoikigai: "1", guestName: o.name, guestEmail: o.email, company: o.company, tz: o.tz, emailIds: "[]" },
+      },
     }),
   });
-  return { meetUrl: ev.hangoutLink as string | undefined };
+  return toBooking(ev as FullEvent)!;
+}
+
+/** Null when the event is not one of ours. A cancelled event still returns, flagged cancelled. */
+export async function getBooking(id: string): Promise<Booking | null> {
+  try {
+    return toBooking((await gfetch(`/calendars/${cal()}/events/${encodeURIComponent(id)}`)) as FullEvent);
+  } catch {
+    return null;
+  }
+}
+
+export async function saveEmailIds(id: string, ids: string[]) {
+  await gfetch(`/calendars/${cal()}/events/${encodeURIComponent(id)}`, {
+    method: "PATCH",
+    body: JSON.stringify({ extendedProperties: { private: { emailIds: JSON.stringify(ids) } } }),
+  });
+}
+
+export async function moveBooking(id: string, start: number): Promise<Booking> {
+  const ev = await gfetch(`/calendars/${cal()}/events/${encodeURIComponent(id)}?sendUpdates=all`, {
+    method: "PATCH",
+    body: JSON.stringify({
+      start: { dateTime: new Date(start).toISOString() },
+      end: { dateTime: new Date(start + BOOKING.durationMin * 60_000).toISOString() },
+      extendedProperties: { private: { emailIds: "[]" } },
+    }),
+  });
+  return toBooking(ev as FullEvent)!;
+}
+
+export async function cancelBooking(id: string) {
+  await gfetch(`/calendars/${cal()}/events/${encodeURIComponent(id)}?sendUpdates=all`, { method: "DELETE" });
 }
