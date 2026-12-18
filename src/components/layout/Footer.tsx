@@ -20,7 +20,7 @@ export function Footer() {
       <div className="flex flex-col md:flex-row items-center justify-between gap-4">
         {/* Left */}
         <div className="flex items-center gap-2">
-          <Link href="/">
+          <Link href="/" aria-label="Autoikigai home">
             <LogoMark size={20} />
           </Link>
           <span

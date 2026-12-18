@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { BookingWidget } from "@/components/ui/BookingWidget";
+import { BookingExperience } from "@/components/booking/BookingExperience";
 
 const siteUrl = "https://autoikigai.space";
 
 export const metadata: Metadata = {
-  title: "Apply to Work With Us",
+  title: "Book a Free Discovery Call",
   description:
-    "Apply to work with Autoikigai. Tell us your ICP and offer, and we will say whether outbound fits. Book a call or email team@autoikigai.space.",
+    "Book a free 20-minute call with Autoikigai. We look at your offer and who you sell to, then tell you straight whether outbound will work for you.",
   alternates: {
     canonical: `${siteUrl}/book-a-call`,
   },
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: `${siteUrl}/book-a-call`,
     siteName: "Autoikigai",
-    title: "Apply to Work With Us | Autoikigai",
+    title: "Book a Free Discovery Call | Autoikigai",
     description:
       "Tell us your ICP and offer. We will say whether outbound fits. Done-for-you outbound GTM for B2B SaaS.",
     images: [
@@ -23,14 +23,14 @@ export const metadata: Metadata = {
         url: `${siteUrl}/og-book-a-call.png`,
         width: 1200,
         height: 630,
-        alt: "Apply to Work With Us — Autoikigai",
+        alt: "Book a free discovery call with Autoikigai",
         type: "image/png",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Apply to Work With Us | Autoikigai",
+    title: "Book a Free Discovery Call | Autoikigai",
     description:
       "Tell us your ICP and offer. We will say whether outbound fits. Done-for-you outbound GTM for B2B SaaS.",
     images: [`${siteUrl}/og-book-a-call.png`],
@@ -39,34 +39,8 @@ export const metadata: Metadata = {
 
 export default function BookACallPage() {
   return (
-    <section
-      className="section"
-      style={{
-        borderBottom: "none",
-        minHeight: "calc(100vh - 120px)",
-        display: "flex",
-        flexDirection: "column",
-      }}
-    >
-      <div className="max-w-2xl mx-auto mb-10 text-center">
-        <p className="section-label" style={{ marginBottom: "12px" }}>
-          Apply
-        </p>
-        <h1
-          className="text-[clamp(1.5rem,5vw,2.25rem)] leading-[1.15] tracking-[-0.03em] font-medium mb-3"
-          style={{ color: "var(--text-primary)" }}
-        >
-          Let&apos;s see if we&apos;re a fit
-        </h1>
-        <p
-          className="text-sm leading-[1.7]"
-          style={{ color: "var(--text-muted)" }}
-        >
-          Book a call. We&apos;ll review your offer, ICP, and sales process, then tell you if and how we can help.
-        </p>
-      </div>
-
-      <BookingWidget />
+    <section className="section" style={{ borderBottom: "none", minHeight: "calc(100vh - 120px)" }}>
+      <BookingExperience />
     </section>
   );
 }

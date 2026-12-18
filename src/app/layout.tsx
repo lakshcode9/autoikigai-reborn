@@ -28,7 +28,7 @@ const siteUrl = "https://autoikigai.space";
 const siteName = "Autoikigai";
 const siteTitle = "Autoikigai | Outbound GTM for B2B SaaS";
 const siteDescription =
-  "We build and run the outbound engine that puts qualified demos on your calendar: accounts, sending infrastructure, email and LinkedIn sequences, reply handling. No SDR hires.";
+  "We build and run outbound for B2B SaaS and tech teams: target accounts, sending setup, sequences, and replies. Qualified demos, no SDR hires.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

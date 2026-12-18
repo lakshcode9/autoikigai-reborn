@@ -1,7 +1,9 @@
 import { NextResponse } from "next/server";
-import { BOOKING } from "@/lib/booking/config";
-import { busyBetween, createBooking } from "@/lib/booking/google";
+import { BOOKING, SITE_URL } from "@/lib/booking/config";
+import { busyBetween, createBooking, saveEmailIds } from "@/lib/booking/google";
+import { notifyTeam, sendSequence } from "@/lib/booking/schedule";
 import { freeSlots } from "@/lib/booking/slots";
+import { manageUrl } from "@/lib/booking/token";
 
 export const dynamic = "force-dynamic";
 
@@ -16,6 +18,9 @@ const limited = (ip: string) => {
 };
 
 const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
+const validTz = (tz: string) => {
+  try { new Intl.DateTimeFormat("en-US", { timeZone: tz }); return Boolean(tz); } catch { return false; }
+};
 
 export async function POST(req: Request) {
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() || "unknown";
@@ -32,6 +37,8 @@ export async function POST(req: Request) {
   const company = str(body.company, 150);
   const website = str(body.website, 200);
   const about = str(body.about, 2000);
+  const tzIn = str(body.tz, 64);
+  const tz = validTz(tzIn) ? tzIn : "UTC";
   if (!Number.isFinite(start) || !name || !company || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return NextResponse.json({ error: "Please fill in every required field with a valid email." }, { status: 400 });
   }
@@ -43,11 +50,20 @@ export async function POST(req: Request) {
     if (!freeSlots(now, busy, bookedPerDay).includes(start)) {
       return NextResponse.json({ error: "That slot was just taken. Pick another." }, { status: 409 });
     }
-    const lines = [`Name: ${name}`, `Email: ${email}`, `Company: ${company}`];
+    const lines = [`Name: ${name}`, `Email: ${email}`, `Company: ${company}`, `Their timezone: ${tz}`];
     if (website) lines.push(`Website: ${website}`);
     if (about) lines.push("", "What they sell and to whom:", about);
-    const { meetUrl } = await createBooking({ start, name, email, description: lines.join("\n") });
-    return NextResponse.json({ ok: true, meetUrl });
+    const booking = await createBooking({ start, name, email, company, tz, description: lines.join("\n") });
+
+    // The calendar event is the source of truth. Email problems must never fail a booking that already exists.
+    try {
+      const ids = await sendSequence(booking);
+      if (ids.length) await saveEmailIds(booking.id, ids);
+      await notifyTeam(booking, { website, about });
+    } catch (e) {
+      console.error("[booking emails]", e);
+    }
+    return NextResponse.json({ ok: true, meetUrl: booking.meetUrl, manage: manageUrl(SITE_URL, booking.id) });
   } catch (e) {
     console.error("[booking]", e);
     return NextResponse.json({ error: "Booking failed. Email team@autoikigai.space and we'll set it up." }, { status: 502 });

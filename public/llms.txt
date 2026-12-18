@@ -1,42 +1,26 @@
 # Autoikigai
 
-## About
-Autoikigai is a done-for-you B2B lead generation agency. We build and run outbound systems (cold email and LinkedIn) that put qualified sales meetings on our clients' calendars. Clients do not hire SDRs, buy tools, or learn deliverability — we handle all of it.
+> Autoikigai is a done-for-you outbound agency for B2B SaaS and tech teams in the US and UK. We build and run cold email and LinkedIn outbound that puts qualified sales conversations on a client's calendar. Every outbound message is reviewed by a human before it is sent.
 
-## What We Do
-We run the full outbound process:
-- Target list building and enrichment
-- Sending domain setup with SPF/DKIM/DMARC
-- Inbox warmup (your main domain is never at risk)
-- Cold email and LinkedIn sequence writing
-- A/B testing and optimization
-- Reply management within hours
-- Lead qualification
-- Calendar booking with qualified prospects
+## What we do
+- Target account and decision-maker research, with verified contact data
+- Sending infrastructure: separate domains and mailboxes, SPF, DKIM, DMARC, warmup, daily deliverability monitoring
+- Email and LinkedIn sequences written for the client's market and offer
+- Reply handling and booking qualified conversations onto the client's calendar
+- Transparent reporting: a shared channel and a weekly summary of what was sent, replies, and meetings
 
-## Who We Work With
-Founders of B2B companies with 5-50 employees who sell a service or software worth at least $5,000 per customer per year:
-- B2B SaaS companies
-- Agencies
-- Consultancies
-- IT services firms
+## Who it is for
+Founders and sales leaders at B2B SaaS and tech companies of roughly 10 to 200 people who own pipeline and want qualified conversations without hiring an SDR team.
 
-They close deals well once on a call. Their problem is not enough calls.
+## Terms
+- Month-to-month retainer, no long-term lock-in
+- Pricing is discussed on the discovery call
 
-## How It Works
-1. Pipeline Audit: We review your current offer, buyers, and sales process
-2. ICP & Offer: We build your target list and sharpen your offer
-3. Infrastructure: Separate sending domains, proper DNS authentication, warmup
-4. Messaging: We write the sequences and A/B test them
-5. Launch & Booking: Replies handled within hours, qualified prospects booked onto your calendar
+## Free resources
+- The outbound readiness checklist: https://autoikigai.space/guides/outbound-readiness-checklist
+- How to write a cold email a busy founder will answer: https://autoikigai.space/guides/cold-email-founders-answer
+- Cold email deliverability: set it up before you send: https://autoikigai.space/guides/cold-email-deliverability-basics
 
-## Timeline
-- First emails out in 14 days
-- Most clients see first qualified meetings within 3-4 weeks
-
-## Pricing
-Custom pricing based on your goals, determined after a discovery call.
-
-## Contact
-Website: https://autoikigai.space
-Apply: https://autoikigai.space/book-a-call
+## Book a call
+Free 20-minute discovery call: https://autoikigai.space/book-a-call
+Email: team@autoikigai.space
