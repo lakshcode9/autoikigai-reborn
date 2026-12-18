@@ -20,7 +20,7 @@ Email failures never fail a booking.
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REFRESH_TOKEN` | yes | already in use |
 | `GOOGLE_CALENDAR_IDS` | no | comma list; first one receives bookings |
 | `RESEND_API_KEY` | yes for emails | without it bookings still work, no emails go out |
-| `RESEND_FROM` | recommended | e.g. `AutoIkigai <team@autoikigai.space>`; the domain must be verified in Resend |
+| `RESEND_FROM` | recommended | default `AutoIkigai <team@updates.autoikigai.space>` (verified in Resend); the address must be on a verified domain |
 | `BOOKING_SECRET` | recommended | random string; signs manage links. Falls back to `GOOGLE_CLIENT_SECRET` |
 | `SLACK_BOOKINGS_WEBHOOK_URL` | no | Slack incoming webhook for new, moved and cancelled bookings |
 | `NEXT_PUBLIC_SITE_URL` | no | defaults to `https://autoikigai.space` |

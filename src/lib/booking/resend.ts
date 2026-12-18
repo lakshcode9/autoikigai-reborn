@@ -3,7 +3,7 @@
 const API = "https://api.resend.com";
 
 export const resendEnabled = () => Boolean(process.env.RESEND_API_KEY);
-export const fromAddress = () => process.env.RESEND_FROM || "AutoIkigai <team@autoikigai.space>";
+export const fromAddress = () => process.env.RESEND_FROM || "AutoIkigai <team@updates.autoikigai.space>";
 
 export type OutEmail = {
   to: string | string[];
