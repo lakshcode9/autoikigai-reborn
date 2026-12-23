@@ -37,3 +37,4 @@ Verify the sending domain in Resend (DNS records in Cloudflare). Prefer a subdom
 
 ## Checks
 `npx tsx src/lib/booking/slots.check.ts` and `GOOGLE_CLIENT_SECRET=x npx tsx src/lib/booking/booking.check.ts`.
+Also `npx tsx src/lib/booking/manage.check.ts`.

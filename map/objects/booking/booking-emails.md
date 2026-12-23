@@ -24,7 +24,7 @@ Reminders are scheduled in Resend at booking time, so no cron job is needed.
 - Sending and cancelling (`src/lib/booking/resend.ts:37`, `:58`)
 - Team notice and optional Slack ping (`src/lib/booking/schedule.ts:68`)
 - Env: `RESEND_API_KEY`, `RESEND_FROM`, `SLACK_BOOKINGS_WEBHOOK_URL`
-- Check: `GOOGLE_CLIENT_SECRET=x npx tsx src/lib/booking/booking.check.ts`
+- Check: `GOOGLE_CLIENT_SECRET=x npx tsx src/lib/booking/booking.check.ts`; move and cancel order: `npx tsx src/lib/booking/manage.check.ts`
 
 ## Connected to
 

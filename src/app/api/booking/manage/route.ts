@@ -43,8 +43,9 @@ export async function POST(req: Request) {
 
   try {
     if (body.action === "cancel") {
-      await cancelSequence(b.emailIds);
+      // Calendar first: if the write fails, the booking and its reminders stay as they were.
       await cancelBooking(id);
+      await cancelSequence(b.emailIds);
       await Promise.allSettled([sendCancelled(b), notifyTeam(b, { website: "", about: "" }, "cancelled")]);
       return NextResponse.json({ ok: true });
     }
@@ -56,8 +57,8 @@ export async function POST(req: Request) {
       if (!Number.isFinite(start) || !freeSlots(now, busy, bookedPerDay).includes(start)) {
         return NextResponse.json({ error: "That slot is no longer available. Pick another." }, { status: 409 });
       }
-      await cancelSequence(b.emailIds);
       const moved = await moveBooking(id, start);
+      await cancelSequence(b.emailIds);
       try {
         const ids = await sendSequence(moved, true);
         await saveEmailIds(id, ids);
