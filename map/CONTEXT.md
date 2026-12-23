@@ -6,7 +6,7 @@ The code is the source of truth. Cards cite it and never replace it.
 - **leftover**: still present, no longer the main path.
 - **ghost**: present but nothing imports or serves it.
 
-A card with `status: stub` only says which file owns the thing. Read that file.
+Cards are checked against the commit named in their frontmatter. If code and card disagree, the code wins: mark the card `stale`.
 
 `/demo` is the page in `src/app/demo/`. The root `demo/` folder is a separate, unserved leftover.
 

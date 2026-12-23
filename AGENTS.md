@@ -10,5 +10,5 @@ Next.js 16 site for autoikigai.space: marketing pages and a call booking system.
 | Business status as of 2026-12-18 | [docs/PROGRESS.md](docs/PROGRESS.md) |
 
 - Code is in `src/`, served files in `public/`.
-- `.planning/`, `_legacy_html/` and `demo/` describe or hold superseded work. Do not build from them.
+- `_archive/` is superseded work. Do not build from it.
 - Check a change with `npm run build`.
