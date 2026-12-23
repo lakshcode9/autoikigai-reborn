@@ -1,6 +1,6 @@
 # ICM proposal: turn this repo into a mapped workspace
 
-Status: proposal, awaiting approval. Nothing has been moved, renamed or deleted.
+Status: approved. Dashboard, login, signup and internal CRM deleted (so no `objects/portal/`). Step 1 (catalog) done; steps 2 to 4 pending.
 Method: [icm-architect](https://github.com/RinDig/icm-architect), restructure mode, "System map" form. Inventory taken at commit e3266a1.
 
 ## What changes
