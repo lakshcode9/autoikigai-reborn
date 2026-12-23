@@ -165,6 +165,13 @@ export default function RootLayout({
             __html: JSON.stringify(serviceSchema),
           }}
         />
+        <script
+          id="vtag-ai-js"
+          async
+          src="https://r2.leadsy.ai/tag.js"
+          data-pid="JRVFohjeXUOygsKT"
+          data-version="062024"
+        />
       </head>
       <body className="antialiased" suppressHydrationWarning>
         <LenisProvider>
