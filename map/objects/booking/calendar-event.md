@@ -19,7 +19,7 @@ The calendar already holds availability, so storing bookings there leaves nothin
 
 ## Shape
 
-- Private properties: `autoikigai`, `guestName`, `guestEmail`, `company`, `tz`, `emailIds` (`src/lib/booking/google.ts:130`)
+- Private properties: `autoikigai`, `guestName`, `guestEmail`, `company`, `tz`, `emailIds` (`src/lib/booking/google.ts:132`)
 - Writes go to the first calendar ID, all listed ones block time (`src/lib/booking/google.ts:50`, `:79`)
 - All-day, free and declined events do not block (`src/lib/booking/google.ts:64`)
 - Env: `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REFRESH_TOKEN`, `GOOGLE_CALENDAR_IDS`

@@ -88,10 +88,11 @@ export type Booking = {
   tz: string;
   meetUrl?: string;
   cancelled: boolean;
+  updated: string; // Google's last-modified time for the event
   emailIds: string[]; // "kind:resendId"
 };
 
-type FullEvent = GEvent & { hangoutLink?: string };
+type FullEvent = GEvent & { hangoutLink?: string; updated?: string };
 
 const toBooking = (ev: FullEvent): Booking | null => {
   const p = ev.extendedProperties?.private;
@@ -108,6 +109,7 @@ const toBooking = (ev: FullEvent): Booking | null => {
     tz: p.tz || "UTC",
     meetUrl: ev.hangoutLink,
     cancelled: ev.status === "cancelled",
+    updated: ev.updated || "",
     emailIds,
   };
 };

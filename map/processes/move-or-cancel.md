@@ -22,7 +22,7 @@ Old reminders must not fire for a time that no longer exists.
 
 The calendar is written first, so a failed write leaves the booking and its reminders as they were.
 
-**Possible gap, not reproduced:** Resend keeps idempotency keys for 24 hours and ours are built from booking ID and start time (`src/lib/booking/schedule.ts:31`). Moving back to an earlier time within a day may schedule no new reminders.
+A move's email idempotency keys include the event's previous `updated` time (`src/lib/booking/schedule.ts:35`), so moving back to an earlier time still schedules new reminders.
 
 ## Steps
 

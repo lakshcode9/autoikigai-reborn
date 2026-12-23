@@ -25,10 +25,14 @@ const ctxFor = (b: Booking, rescheduled = false): Ctx => ({
   name: b.name, start: b.start, tz: b.tz, meetUrl: b.meetUrl, manageUrl: manageUrl(SITE_URL, b.id), rescheduled,
 });
 
-/** Sends the confirmation now and schedules prep and reminders. Returns "kind:id" entries to store for cancelling. */
-export async function sendSequence(b: Booking, rescheduled = false): Promise<string[]> {
-  const ctx = ctxFor(b, rescheduled);
-  const key = `${b.id}:${b.start}`;
+/**
+ * Sends the confirmation now and schedules prep and reminders. Returns "kind:id" entries to store for cancelling.
+ * movedFrom: the event's `updated` value before a move. It keeps the idempotency keys of a move back to an
+ * earlier time different from the first ones, while a repeat of the same request still shares them.
+ */
+export async function sendSequence(b: Booking, movedFrom?: string): Promise<string[]> {
+  const ctx = ctxFor(b, movedFrom !== undefined);
+  const key = movedFrom === undefined ? `${b.id}:${b.start}` : `${b.id}:${b.start}:${movedFrom}`;
   const jobs: { kind: string; run: () => Promise<string | null> }[] = [];
 
   // Google already sends the calendar invite, so we send no .ics of our own (it would create a duplicate event).

@@ -60,7 +60,7 @@ export async function POST(req: Request) {
       const moved = await moveBooking(id, start);
       await cancelSequence(b.emailIds);
       try {
-        const ids = await sendSequence(moved, true);
+        const ids = await sendSequence(moved, b.updated);
         await saveEmailIds(id, ids);
         await notifyTeam(moved, { website: "", about: "" }, "moved");
       } catch (e) {
