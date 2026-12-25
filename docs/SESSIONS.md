@@ -3,6 +3,15 @@
 Every session that changes something or makes a decision adds an entry at the top: date, what was done, what was decided, what is open.
 Read the latest entries before starting. Notion (AutoIkigai HQ) holds the business record: offer, campaigns, ICP, leads.
 
+## 2026-12-25 (later): first Apify lead list
+
+- Got 16 contacts at 12 companies hiring SDRs, $0.73 of a $1 cap. 10 emails at 8 companies marked valid by the scraper. Not checked in agentsverify, not added to Notion, none approved. The CSV was sent in chat and is not in the repo.
+- Apify works through its REST API: token saved as a network secret for api.apify.com on the personal cloud environment `autoikigai-reborn`. No connector needed.
+- Pipeline: valig/linkedin-jobs-scraper, harvestapi/linkedin-company (size filter), harvestapi/linkedin-profile-search, harvestapi/linkedin-profile-scraper with email search.
+- Free Apify plan: $5 a month, profile scraper stops at 10 profiles per run.
+- Size is the bottleneck: of 91 hiring companies, only 19 were small enough (up to about 250 staff). Next run: filter job searches harder before paying for company lookups.
+- Open: agentsverify check, add to Notion Leads, approval.
+
 ## 2026-12-25: campaign readiness and first-email direction
 
 - Checked Instantly (read only): 9 mailboxes at 100% warmup health after 7 days, DNS passes on all 3 domains. No campaign, lead list empty.
