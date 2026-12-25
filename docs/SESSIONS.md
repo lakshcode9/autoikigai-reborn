@@ -12,3 +12,9 @@ Read the latest entries before starting. Notion (AutoIkigai HQ) holds the busine
 - Decided: Campaign 1 goes only to companies with an open SDR or BDR role (recorded on the Notion campaign page).
 - Ran a 10-company SDR-hiring test on Looot ($1.13, cap $2): 6 contacts saved to Notion Leads, none approved or verified. Wrong or stale person for 5 companies, so check each contact by hand or filter harder before scaling.
 - Open: new email 1 draft and approval, lead list, unsubscribe line and mailing address, tracking domain for getautoikigai.space.
+- Email 1 candidate (SDR angle, subject "the SDR you haven't hired yet") is on the Notion campaign page, not approved. Wording rules from Laksh: story-like, gives value, no meeting ask, no cringe closing question.
+- The 5 valid test emails passed agentsverify and are marked in Notion Leads. Teero is risky: hold.
+- Cost: Looot test was about $0.19 per contact, mostly job search and role lookup.
+- Next: scrape the list with Apify. The current connector cannot run these actors. Add a custom connector with this URL, then test 10 companies, capped at $1:
+  `https://mcp.apify.com/?tools=valig/linkedin-jobs-scraper,harvestapi/linkedin-profile-search,harvestapi/linkedin-profile-scraper,get-actor-run,get-dataset-items`
+
