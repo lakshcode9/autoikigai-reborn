@@ -3,6 +3,13 @@
 Every session that changes something or makes a decision adds an entry at the top: date, what was done, what was decided, what is open.
 Read the latest entries before starting. Notion (AutoIkigai HQ) holds the business record: offer, campaigns, ICP, leads.
 
+## 2026-12-25 (night): outreach status and email 1
+
+- From the team@ inbox: 21 cold emails to 11 people (Dec 19 to 23), no replies or bounces found. Four of them got email 1 twice.
+- Added to Notion Leads: Emails sent, First sent, Last sent, Replied. Filled for the 11.
+- Final draft of email 1 is at the top of the Campaign 1 page in Notion. Not approved, not sent.
+- Open: approval of email 1, mailing address, approval of leads.
+
 ## 2026-12-25 (evening): scaled the list
 
 - Laksh decided: companies up to about 250 staff are fine, and any country is fine if the company can pay about $1000 a month.
