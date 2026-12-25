@@ -8,7 +8,8 @@ Read the latest entries before starting. Notion (AutoIkigai HQ) holds the busine
 - Laksh dropped the warm-up tip email as too basic. New email 1 gives each company a ready first line its SDR could send to its buyer. Laksh liked this direction.
 - 10 written, on the Campaign 1 page in Notion. Not approved, not sent.
 - Company sites and job boards: role seen open at Strada, Rebuild, Pylon, SourceWhale, Fliplet. Hold Octup (careers link goes to a deactivated job-board account). Not confirmed: Comp AI, Parq, Skedda, Chamelio.
-- Open: confirm those roles, approve the emails, mailing address.
+- Laksh then approved email 1 for those 5; ticked "Approved to send" on their leads. Not sent.
+- Open: sending mailbox and mailing address, follow-ups (promised in email 1, not written), confirm the other roles.
 
 ## 2026-12-25 (night): outreach status and email 1
 
