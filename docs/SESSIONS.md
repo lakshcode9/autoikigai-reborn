@@ -9,4 +9,5 @@ Read the latest entries before starting. Notion (AutoIkigai HQ) holds the busine
 - Suggested first send: 4 January 2027 or later, 5 to 10 per mailbox per day.
 - Already decided, see Notion: audience (US/UK B2B SaaS, 10 to 200 people, founder or sales head), offer (The Offer), draft sequence (Campaign 1 page, not approved).
 - Laksh wants email 1 rewritten: story-style, curiosity subject line (like "Cold email ft. President of OpenAI"), no meeting ask or selling, only earns a reply. The email itself shows what clients would get.
+- Decided: Campaign 1 goes only to companies with an open SDR or BDR role (recorded on the Notion campaign page).
 - Open: new email 1 draft and approval, lead list, unsubscribe line and mailing address, tracking domain for getautoikigai.space.
