@@ -3,6 +3,13 @@
 Every session that changes something or makes a decision adds an entry at the top: date, what was done, what was decided, what is open.
 Read the latest entries before starting. Notion (AutoIkigai HQ) holds the business record: offer, campaigns, ICP, leads.
 
+## 2026-12-25 (late night): first 10 openers, checked
+
+- Laksh dropped the warm-up tip email as too basic. New email 1 gives each company a ready first line its SDR could send to its buyer. Laksh liked this direction.
+- 10 written, on the Campaign 1 page in Notion. Not approved, not sent.
+- Company sites and job boards: role seen open at Strada, Rebuild, Pylon, SourceWhale, Fliplet. Hold Octup (careers link goes to a deactivated job-board account). Not confirmed: Comp AI, Parq, Skedda, Chamelio.
+- Open: confirm those roles, approve the emails, mailing address.
+
 ## 2026-12-25 (night): outreach status and email 1
 
 - From the team@ inbox: 21 cold emails to 11 people (Dec 19 to 23), no replies or bounces found. Four of them got email 1 twice.
