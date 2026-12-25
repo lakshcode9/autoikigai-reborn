@@ -3,6 +3,13 @@
 Every session that changes something or makes a decision adds an entry at the top: date, what was done, what was decided, what is open.
 Read the latest entries before starting. Notion (AutoIkigai HQ) holds the business record: offer, campaigns, ICP, leads.
 
+## 2026-12-25 (evening): scaled the list
+
+- Laksh decided: companies up to about 250 staff are fine, and any country is fine if the company can pay about $1000 a month.
+- Verified with agentsverify and added to Notion Leads (Source: Apify, unapproved): 68 usable contacts, plus 3 marked Risky (shared inbox or wrong domain). Invalid and catch-all left out.
+- Apify spend about $3.80 of the $5 monthly credit. The rest cannot be used on these two actors this month: the free plan stops harvestapi profile search and profile scraper after 10 runs.
+- Open: approval of leads and of email 1, unsubscribe line and mailing address.
+
 ## 2026-12-25 (later): first Apify lead list
 
 - Got 16 contacts at 12 companies hiring SDRs, $0.73 of a $1 cap. 10 emails at 8 companies marked valid by the scraper. Not checked in agentsverify, not added to Notion, none approved. The CSV was sent in chat and is not in the repo.
